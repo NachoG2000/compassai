@@ -1,0 +1,172 @@
+import { Metadata } from "next"
+import { Button } from "@/components/ui/button"
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  CardFooter,
+} from "@/components/ui/card"
+import { Badge } from "@/components/ui/badge"
+import { PlusCircle, Lock, FileText, CreditCard, CalendarDays } from "lucide-react"
+import Link from "next/link"
+import { createClient } from "@/utils/supabase/server"
+import { formatDate } from "@/lib/utils"
+import { redirect } from 'next/navigation'
+
+export const metadata: Metadata = {
+  title: "Dashboard | VocaPath",
+  description: "Dashboard de VocaPath",
+}
+
+interface Category {
+  nombre_categoria: string;
+  match_percentage: number | null;
+  results_careers: Array<{
+    career: {
+      id: number;
+      titulo: string;
+      descripcion: string | null;
+    } | null;
+  }>;
+}
+
+interface BestMatch {
+  category: Category | null;
+  bestCareer: any | null;
+}
+
+async function getResults(userId: string) {
+  const supabase = await createClient()
+  
+  const { data: results, error } = await supabase
+    .from('results')
+    .select(`
+      id,
+      user_id,
+      filters,
+      status,
+      created_at,
+      results_categories (
+        nombre_categoria,
+        match_percentage,
+        results_careers (
+          career:career_id (
+            id,
+            titulo,
+            descripcion
+          )
+        )
+      )
+    `)
+    .eq('user_id', userId)
+    .order('created_at', { ascending: false })
+
+  if (error) {
+    console.error("Error fetching results:", error)
+    return []
+  }
+
+  return results.map(result => {
+    const bestCategory = result.results_categories.reduce<BestMatch>((best, currentCategory: Category) => {
+      return !best.category || (currentCategory.match_percentage || 0) > (best.category.match_percentage || 0)
+        ? { category: currentCategory, bestCareer: currentCategory.results_careers[0]?.career }
+        : best;
+    }, { category: null, bestCareer: null });
+
+    return {
+      id: result.id,
+      date: result.created_at,
+      type: "Test Vocacional Completo",
+      status: result.status === 'completed' ? 'paid' : 'unpaid',
+      result: result.status === 'completed' && bestCategory.category
+        ? `${bestCategory.bestCareer?.titulo} (${Math.round(bestCategory.category.match_percentage || 0)}% match)`
+        : 'Resultados pendientes'
+    };
+  })
+}
+
+export default async function HomePage() {
+  const supabase = await createClient()
+  const { data: { user } } = await supabase.auth.getUser()
+  
+  if (!user) {
+    redirect('/login')
+  }
+
+  const results = await getResults(user.id)
+
+  return (
+    <div className="p-6 space-y-6">
+      <div className="flex items-center justify-between">
+        <h1 className="text-3xl font-bold">Dashboard</h1>
+        <Button asChild>
+          <Link href="/cuestionario">
+            <PlusCircle className="mr-2 h-4 w-4" />
+            Nuevo Test
+          </Link>
+        </Button>
+      </div>
+
+      <div>
+        <div className="mb-4">
+          <h2 className="text-xl font-semibold">Mis Tests Vocacionales</h2>
+          <p className="text-sm text-muted-foreground">
+            Historial de tests realizados y sus resultados
+          </p>
+        </div>
+
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {results.map((result) => (
+            <Card key={result.id} className="flex flex-col">
+              <CardHeader>
+                <div className="flex items-start justify-between">
+                  <div className="space-y-1">
+                    <CardTitle className="text-base">{result.type}</CardTitle>
+                    <div className="flex items-center text-sm text-muted-foreground">
+                      <CalendarDays className="mr-1 h-4 w-4" />
+                      {result.date ? formatDate(result.date) : 'Fecha no disponible'}
+                    </div>
+                  </div>
+                  <Badge variant={result.status === "paid" ? "secondary" : "outline"}>
+                    {result.status === "paid" ? "Pagado" : "Pendiente"}
+                  </Badge>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <div className="flex items-center gap-2 font-medium">
+                  {result.status === "unpaid" && <Lock className="h-4 w-4 text-muted-foreground" />}
+                  {result.result}
+                </div>
+              </CardContent>
+              <CardFooter className="mt-auto pt-6">
+                <div className="flex w-full flex-col gap-2">
+                  {result.status === "paid" ? (
+                    <Button asChild variant="outline" size="sm" className="w-full">
+                      <Link href={`/resultados/${result.id}`}>
+                        <FileText className="mr-2 h-4 w-4" />
+                        Ver Resultados Completos
+                      </Link>
+                    </Button>
+                  ) : (
+                    <>
+                      <Button variant="outline" size="sm" className="w-full">
+                        <FileText className="mr-2 h-4 w-4" />
+                        Vista Previa
+                      </Button>
+                      <Button variant="default" size="sm" className="w-full">
+                        <CreditCard className="mr-2 h-4 w-4" />
+                        Pagar
+                      </Button>
+                    </>
+                  )}
+                </div>
+              </CardFooter>
+            </Card>
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
