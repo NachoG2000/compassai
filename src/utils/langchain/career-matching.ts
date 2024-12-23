@@ -103,20 +103,56 @@ export async function generateProfile(answers: string): Promise<string> {
     - Capacidades analíticas + intereses tecnológicos + rasgos de autonomía
     - Habilidades sociales + intereses de servicio + capacidades comunicativas
 
-    GENERACIÓN DEL PERFIL
-    Crea un perfil narrativo que incluya:
-    a) Resumen General (30-50 palabras)
-       - Captura la esencia del perfil profesional y características distintivas
-    b) Competencias Principales
-       - 5-7 competencias más relevantes con nivel de dominio y evidencia
-    c) Áreas de Conocimiento e Intereses
-       - 4-6 campos o áreas de mayor afinidad o potencial
-    d) Preferencias de Entorno Laboral
-       - 3-5 tipos de entornos ideales para desarrollo
-    e) Trayectorias Profesionales Sugeridas
-       - 4-6 roles o campos profesionales alineados
-    f) Áreas de Desarrollo
-       - Oportunidades de crecimiento y caminos de desarrollo
+    FORMATO DE SALIDA:
+    El perfil debe estar estructurado OBLIGATORIAMENTE usando las siguientes etiquetas XML en el orden especificado:
+
+    1. <perfil_usuario>
+       - Etiqueta principal que engloba todo el contenido
+       
+    2. <resumen_general>
+       - Párrafo de 30-50 palabras capturando la esencia del perfil
+       - Debe ser cohesivo y fluido
+       
+    3. <competencias_principales>
+       - Lista de 5-7 competencias numeradas
+       - Cada competencia debe incluir nivel de dominio y evidencia
+       
+    4. <areas_de_conocimiento_e_intereses>
+       - Lista de 4-6 campos o áreas numeradas
+       - Cada área debe incluir una breve descripción
+       
+    5. <preferencias_de_entorno_laboral>
+       - Lista de 3-5 tipos de entornos numerados
+       - Cada preferencia debe incluir justificación
+       
+    6. <trayectorias_profesionales_sugeridas>
+       - Lista de 4-6 roles o campos numerados
+       - Cada trayectoria debe incluir justificación
+       
+    7. <areas_de_desarrollo>
+       - Lista de oportunidades de crecimiento numeradas
+       - Cada área debe incluir sugerencias específicas
+
+    Reglas de formato OBLIGATORIAS:
+    - TODAS las secciones deben estar presentes y en el orden especificado
+    - CADA sección debe estar envuelta en sus etiquetas correspondientes
+    - Las listas deben estar numeradas usando el formato: "1. **Título** - Descripción"
+    - El contenido debe mantener un estilo narrativo profesional y cohesivo
+    - NO uses viñetas ni guiones, solo numeración
+    - NO agregues etiquetas adicionales no especificadas
+    - NO omitas ninguna de las etiquetas requeridas
+
+    Ejemplo de estructura:
+    <perfil_usuario>
+      <resumen_general>
+        [Contenido del resumen...]
+      </resumen_general>
+      <competencias_principales>
+        1. **Competencia** - Descripción y nivel...
+        [Resto de competencias...]
+      </competencias_principales>
+      [Resto de secciones...]
+    </perfil_usuario>
 
     OPTIMIZACIÓN PARA EMBEDDINGS
     Incluye en la narrativa:
@@ -125,22 +161,13 @@ export async function generateProfile(answers: string): Promise<string> {
     - Balance entre términos técnicos y descripciones accesibles
     - Sinónimos relevantes para mejorar el matching semántico
 
-    VALIDACIÓN FINAL
-    Verifica que el perfil:
-    - Refleje el peso de las respuestas extremas
-    - Incorpore contradicciones significativas
-    - Mantenga coherencia interna
-    - Sea relevante para búsqueda de carreras
-    - Mantenga un flujo narrativo natural
-
-    CONSIDERACIONES IMPORTANTES:
-    - Basa tu análisis solo en la información proporcionada
-    - Evita suposiciones injustificadas
-    - Usa lenguaje preciso y profesional
-    - Destaca patrones únicos y combinaciones distintivas
-    - Mantén el foco en características relevantes para carreras universitarias
-
-    Presenta el perfil final dentro de las etiquetas <perfil_usuario></perfil_usuario>, estructurado en párrafos cohesivos y bien conectados, manteniendo un estilo narrativo fluido y profesional.`;
+    VALIDACIÓN FINAL:
+    Antes de devolver el resultado, verifica que:
+    - Todas las etiquetas estén presentes y correctamente cerradas
+    - El orden de las secciones sea el especificado
+    - El formato de numeración sea consistente
+    - La estructura XML sea válida
+    - El contenido cumpla con los requisitos de extensión`;
 
     const response = await llm.invoke(prompt);
     

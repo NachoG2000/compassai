@@ -4,6 +4,9 @@ import { Brain } from 'lucide-react'
 import { createClient } from "@/utils/supabase/server"
 import { redirect } from "next/navigation"
 import { CategoryCard } from "@/components/CategoryCard"
+import { UnlockCard } from "@/components/UnlockCard"
+import { UserProfile } from "@/components/UserProfile"
+import { parseUserProfile } from "@/utils/profile-parser"
 
 export const metadata: Metadata = {
   title: "Resultados por Categoría | VocaPath",
@@ -26,6 +29,9 @@ async function getResult(resultadoId: string) {
       user_id,
       user_profile,
       created_at,
+      payments (
+        status
+      ),
       results_categories (
         id,
         nombre_categoria,
@@ -58,6 +64,7 @@ async function getResult(resultadoId: string) {
   return {
     id: result.id,
     userProfile: result.user_profile,
+    status: result.payments?.some(payment => payment.status === 'approved') ? 'completed' : 'pending',
     categories: result.results_categories.map(category => ({
       id: category.id,
       name: category.nombre_categoria,
@@ -85,35 +92,40 @@ async function getResult(resultadoId: string) {
 export default async function ResultPage({ params }: Props) {
   const { resultadoId } = await params;
   const result = await getResult(resultadoId);
+  const isPaid = result.status === 'completed';
   
-  if (!result) {
-    redirect('/home');
-  }
-
+  const parsedProfile = parseUserProfile(result.userProfile ?? '');
+  
   return (
     <div className="container max-w-4xl p-4 py-6 sm:p-6">
       <div className="space-y-6">
         <div className="space-y-2">
-          <h1 className="text-2xl font-bold sm:text-3xl">Tus Resultados por Categoría</h1>
+          <h1 className="text-2xl font-bold sm:text-3xl">Tus Resultados</h1>
           <p className="text-sm text-muted-foreground sm:text-base">
-            Basado en tu perfil, estas son las categorías y carreras más afines a tus intereses y habilidades.
+            Basado en tu perfil, estas son las áreas de estudio y carreras más afines a tus intereses y habilidades.
           </p>
         </div>
 
-        <Alert className="text-sm">
-          <Brain className="h-4 w-4" />
-          <AlertTitle className="text-md font-semibold">Análisis de tu Perfil</AlertTitle>
-          <AlertDescription>
-            {result.userProfile}
-          </AlertDescription>
-        </Alert>
+        <UserProfile 
+          profile={parsedProfile} 
+          isPaid={isPaid} 
+          resultId={result.id}
+        />
 
         <div className="space-y-6">
-          <h2 className="text-xl font-semibold sm:text-2xl">Categorías Recomendadas</h2>
+          <h2 className="text-xl font-semibold sm:text-2xl">Áreas de Estudio Recomendadas</h2>
 
-          {result.categories.map((category) => (
-            <CategoryCard key={category.id} category={category} />
+          {result.categories.map((category, index) => (
+            <CategoryCard 
+              key={category.id} 
+              category={category}
+              index={index}
+              isPaid={isPaid}
+              resultId={result.id}
+            />
           ))}
+
+          {!isPaid && <UnlockCard resultId={result.id} />}
         </div>
       </div>
     </div>

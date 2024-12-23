@@ -470,7 +470,7 @@ export default function CuestionarioPage() {
       <Tabs value={currentPhase} className="space-y-6">
         <div className="flex items-center justify-between">
           <TabsList className="grid w-full grid-cols-4 lg:w-auto" aria-hidden="true">
-            {phases.map((phase) => (
+            {phasesAux.map((phase) => (
               <TabsTrigger 
                 key={phase.id} 
                 value={phase.id}
@@ -487,7 +487,7 @@ export default function CuestionarioPage() {
           />
         </div>
 
-        {phases.slice(0, -1).map((phase) => (
+        {phasesAux.slice(0, -1).map((phase) => (
           <TabsContent key={phase.id} value={phase.id}>
             <Card>
               <CardHeader>
@@ -569,7 +569,9 @@ export default function CuestionarioPage() {
                       }))}
                       className="h-4 w-4"
                     />
-                    <Label htmlFor="distancia" className="font-normal">A distancia</Label>
+                    <Label htmlFor="distancia" className="font-normal">
+                      A distancia
+                    </Label>
                   </div>
                   <div className="flex items-center space-x-2">
                     <input
@@ -590,38 +592,40 @@ export default function CuestionarioPage() {
               <div className="space-y-3">
                 <Label>Tipo de Institución</Label>
                 <div className="flex gap-4">
+                <div className="flex items-center space-x-2">
+                    <input
+                      type="radio"
+                      id="ambos"
+                      name="tipo"
+                      checked={true}
+                      readOnly
+                      className="h-4 w-4"
+                    />
+                    <Label htmlFor="ambos" className="font-normal">Ambas</Label>
+                  </div>
                   <div className="flex items-center space-x-2">
                     <input
                       type="radio"
                       id="publico"
                       name="tipo"
-                      checked={filters.tipo_institucion === "publico"}
-                      onChange={() => setFilters(prev => ({...prev, tipo_institucion: "publico"}))}
+                      disabled
                       className="h-4 w-4"
                     />
-                    <Label htmlFor="publico" className="font-normal">Pública</Label>
+                    <Label htmlFor="publico" className="font-normal text-muted-foreground">
+                      Pública (próximamente)
+                    </Label>
                   </div>
                   <div className="flex items-center space-x-2">
                     <input
                       type="radio"
                       id="privado"
                       name="tipo"
-                      checked={filters.tipo_institucion === "privado"}
-                      onChange={() => setFilters(prev => ({...prev, tipo_institucion: "privado"}))}
+                      disabled
                       className="h-4 w-4"
                     />
-                    <Label htmlFor="privado" className="font-normal">Privada</Label>
-                  </div>
-                  <div className="flex items-center space-x-2">
-                    <input
-                      type="radio"
-                      id="ambos"
-                      name="tipo"
-                      checked={filters.tipo_institucion === "ambos"}
-                      onChange={() => setFilters(prev => ({...prev, tipo_institucion: "ambos"}))}
-                      className="h-4 w-4"
-                    />
-                    <Label htmlFor="ambos" className="font-normal">Ambas</Label>
+                    <Label htmlFor="privado" className="font-normal text-muted-foreground">
+                      Privada (próximamente)
+                    </Label>
                   </div>
                 </div>
               </div>
@@ -636,18 +640,13 @@ export default function CuestionarioPage() {
                     </Label>
                     <select
                       id="duracionMin"
-                      value={filters.duracionMin}
-                      onChange={(e) => setFilters(prev => ({
-                        ...prev,
-                        duracionMin: Number(e.target.value),
-                        duracionMax: Math.max(Number(e.target.value), prev.duracionMax)
-                      }))}
-                      className="w-full rounded-md border p-2"
+                      value={1}
+                      disabled
+                      className="w-full rounded-md border p-2 bg-muted"
                     >
-                      {[1,2,3,4,5,6].map(year => (
-                        <option key={year} value={year}>{year}</option>
-                      ))}
+                      <option value={1}>1</option>
                     </select>
+                    <p className="text-xs text-muted-foreground">Más opciones próximamente</p>
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="duracionMax" className="text-sm text-muted-foreground">
@@ -655,17 +654,13 @@ export default function CuestionarioPage() {
                     </Label>
                     <select
                       id="duracionMax"
-                      value={filters.duracionMax}
-                      onChange={(e) => setFilters(prev => ({
-                        ...prev,
-                        duracionMax: Math.max(Number(e.target.value), prev.duracionMin)
-                      }))}
-                      className="w-full rounded-md border p-2"
+                      value={6}
+                      disabled
+                      className="w-full rounded-md border p-2 bg-muted"
                     >
-                      {[2,3,4,5,6].map(year => (
-                        <option key={year} value={year}>{year}</option>
-                      ))}
+                      <option value={6}>6</option>
                     </select>
+                    <p className="text-xs text-muted-foreground">Más opciones próximamente</p>
                   </div>
                 </div>
               </div>

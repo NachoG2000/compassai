@@ -14,6 +14,7 @@ import Link from "next/link"
 import { createClient } from "@/utils/supabase/server"
 import { formatDate } from "@/lib/utils"
 import { redirect } from 'next/navigation'
+import { PaymentButton } from "@/components/payment/PaymentButton"
 
 export const metadata: Metadata = {
   title: "Dashboard | VocaPath",
@@ -48,6 +49,10 @@ async function getResults(userId: string) {
       filters,
       status,
       created_at,
+      payments (
+        status,
+        payment_id
+      ),
       results_categories (
         nombre_categoria,
         match_percentage,
@@ -75,12 +80,14 @@ async function getResults(userId: string) {
         : best;
     }, { category: null, bestCareer: null });
 
+    const isPaid = result.payments?.some(payment => payment.status === 'approved')
+
     return {
       id: result.id,
       date: result.created_at,
       type: "Test Vocacional Completo",
-      status: result.status === 'completed' ? 'paid' : 'unpaid',
-      result: result.status === 'completed' && bestCategory.category
+      status: isPaid ? 'paid' : 'unpaid',
+      result: isPaid && bestCategory.category
         ? `${bestCategory.bestCareer?.titulo} (${Math.round(bestCategory.category.match_percentage || 0)}% match)`
         : 'Resultados pendientes'
     };
@@ -130,7 +137,7 @@ export default async function HomePage() {
                     </div>
                   </div>
                   <Badge variant={result.status === "paid" ? "secondary" : "outline"}>
-                    {result.status === "paid" ? "Pagado" : "Pendiente"}
+                    {result.status === "paid" ? "Pagado" : "Completado"}
                   </Badge>
                 </div>
               </CardHeader>
@@ -143,7 +150,7 @@ export default async function HomePage() {
               <CardFooter className="mt-auto pt-6">
                 <div className="flex w-full flex-col gap-2">
                   {result.status === "paid" ? (
-                    <Button asChild variant="outline" size="sm" className="w-full">
+                    <Button asChild variant="outline" className="w-full">
                       <Link href={`/resultados/${result.id}`}>
                         <FileText className="mr-2 h-4 w-4" />
                         Ver Resultados Completos
@@ -151,14 +158,19 @@ export default async function HomePage() {
                     </Button>
                   ) : (
                     <>
-                      <Button variant="outline" size="sm" className="w-full">
-                        <FileText className="mr-2 h-4 w-4" />
-                        Vista Previa
+                      <Button asChild variant="outline" className="w-full">
+                        <Link href={`/resultados/${result.id}`}>
+                          <FileText className="mr-2 h-4 w-4" />
+                          Vista Previa
+                        </Link>
                       </Button>
-                      <Button variant="default" size="sm" className="w-full">
+                      <PaymentButton
+                        amount={100}
+                        resultId={result.id}
+                      >
                         <CreditCard className="mr-2 h-4 w-4" />
                         Pagar
-                      </Button>
+                      </PaymentButton>
                     </>
                   )}
                 </div>

@@ -11,8 +11,10 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { ChevronDown, ChevronUp, Briefcase, GraduationCap } from 'lucide-react'
+import { ChevronDown, ChevronUp, Briefcase, GraduationCap, Lock } from 'lucide-react'
 import { CareerCard } from "@/components/CareerCard"
+import { PaymentButton } from "@/components/payment/PaymentButton"
+import { cn } from "@/lib/utils"
 
 interface CategoryCardProps {
   category: {
@@ -31,79 +33,119 @@ interface CategoryCardProps {
       duration: string
     }>
   }
+  index: number
+  isPaid: boolean
+  resultId: number
 }
 
-export function CategoryCard({ category }: CategoryCardProps) {
+function getMatchColor(percentage: number | null) {
+  if (!percentage) return "secondary"
+  
+  if (percentage >= 90) return "excellent" // Indigo - Excelente match
+  if (percentage >= 80) return "great"     // Violeta - Gran match
+  if (percentage >= 70) return "good"      // Sky - Buen match
+  return "base"                            // Azul - Match base
+}
+
+export function CategoryCard({ category, index, isPaid, resultId }: CategoryCardProps) {
   const [isExpanded, setIsExpanded] = useState(false)
-  const [isDetailsExpanded, setIsDetailsExpanded] = useState(false)
+  const isFirstCategory = index === 0
+  const isSecondCategory = index === 1
+  const isLockedCategory = !isPaid && index > 1
+  const showFullContent = isPaid || isFirstCategory
 
   return (
     <Card className="mb-6">
-      <CardHeader className="space-y-3">
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+      <CardHeader>
+        <div className="flex items-start justify-between mb-4">
           <CardTitle className="text-lg sm:text-xl">{category.name}</CardTitle>
-          <Badge variant="secondary" className="w-fit">
+          <Badge 
+            variant={getMatchColor(category.match_percentage)} 
+            className="w-fit font-medium whitespace-nowrap mt-1"
+          >
             {category.match_percentage}% match
           </Badge>
         </div>
-        <CardDescription className="text-sm">{category.reason}</CardDescription>
+        {(showFullContent || isSecondCategory) && (
+          <div className="space-y-4">
+            <CardDescription className="text-sm">{category.reason}</CardDescription>
+            {showFullContent && (
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div className="flex items-center gap-2">
+                  <Briefcase className="h-4 w-4 text-muted-foreground shrink-0" />
+                  <span className="text-sm">Perspectiva laboral: {category.job_outlook}</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <GraduationCap className="h-4 w-4 text-muted-foreground shrink-0" />
+                  <span className="text-sm">Perfil del graduado: {category.graduate_profile}</span>
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+        {isLockedCategory && (
+          <div 
+            className="select-none pointer-events-none" 
+            style={{ 
+              filter: 'blur(4px)',
+              WebkitUserSelect: 'none',
+              MozUserSelect: 'none',
+              msUserSelect: 'none',
+              userSelect: 'none'
+            }}
+          >
+            <div className="space-y-4">
+              <div className="h-4 bg-gray-200 rounded w-3/4"></div>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div className="h-4 bg-gray-200 rounded w-full"></div>
+                <div className="h-4 bg-gray-200 rounded w-full"></div>
+              </div>
+            </div>
+          </div>
+        )}
       </CardHeader>
-      <CardContent>
-        <Button 
-          variant="outline" 
-          className="w-full" 
-          onClick={() => setIsDetailsExpanded(!isDetailsExpanded)}
-        >
-          {isDetailsExpanded ? (
-            <>
-              <ChevronUp className="mr-2 h-4 w-4" />
-              Ocultar Detalles
-            </>
-          ) : (
-            <>
-              <ChevronDown className="mr-2 h-4 w-4" />
-              Mostrar Detalles
-            </>
-          )}
-        </Button>
-        {isDetailsExpanded && (
-          <div className="grid gap-4 sm:grid-cols-2 mt-4">
-            <div className="flex items-center gap-2">
-              <Briefcase className="h-4 w-4 text-muted-foreground shrink-0" />
-              <span className="text-sm">Perspectiva laboral: {category.job_outlook}</span>
+      {showFullContent ? (
+        <CardFooter className="flex flex-col items-stretch">
+          <Button 
+            className="w-full" 
+            onClick={() => setIsExpanded(!isExpanded)}
+          >
+            {isExpanded ? (
+              <>
+                <ChevronUp className="mr-2 h-4 w-4" />
+                Ocultar Carreras
+              </>
+            ) : (
+              <>
+                <ChevronDown className="mr-2 h-4 w-4" />
+                Carreras en Universidades Argentinas ({category.careers.length})
+              </>
+            )}
+          </Button>
+          {isExpanded && (
+            <div className="mt-4 space-y-4">
+              {category.careers.map((career, careerIndex) => (
+                <CareerCard 
+                  key={career.id} 
+                  career={career}
+                  showFullContent={isPaid || (isFirstCategory && careerIndex === 0)}
+                />
+              ))}
             </div>
-            <div className="flex items-center gap-2">
-              <GraduationCap className="h-4 w-4 text-muted-foreground shrink-0" />
-              <span className="text-sm">Perfil del graduado: {category.graduate_profile}</span>
-            </div>
-          </div>
-        )}
-      </CardContent>
-      <CardFooter className="flex flex-col items-stretch">
-        <Button 
-          className="w-full" 
-          onClick={() => setIsExpanded(!isExpanded)}
-        >
-          {isExpanded ? (
-            <>
-              <ChevronUp className="mr-2 h-4 w-4" />
-              Ocultar Carreras
-            </>
-          ) : (
-            <>
-              <ChevronDown className="mr-2 h-4 w-4" />
-              Mostrar Carreras ({category.careers.length})
-            </>
           )}
-        </Button>
-        {isExpanded && (
-          <div className="mt-4 space-y-4">
-            {category.careers.map((career) => (
-              <CareerCard key={career.id} career={career} />
-            ))}
-          </div>
-        )}
-      </CardFooter>
+        </CardFooter>
+      ) : isSecondCategory ? (
+        <CardFooter>
+          <PaymentButton
+            amount={100}
+            resultId={resultId}
+            className="w-full"
+          >
+            <Lock className="mr-2 h-4 w-4" />
+            Desbloquear Contenido Completo
+          </PaymentButton>
+        </CardFooter>
+      ) : null}
     </Card>
   )
 } 
