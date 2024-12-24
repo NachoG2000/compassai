@@ -9,7 +9,7 @@ import { PaymentButton } from "./payment/PaymentButton"
 interface UserProfileProps {
     profile: ParsedProfile;
     isPaid: boolean;
-    resultId: number;
+    resultId: string;
 }
 
 export function UserProfile({ profile, isPaid, resultId }: UserProfileProps) {

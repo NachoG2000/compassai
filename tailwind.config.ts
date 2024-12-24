@@ -1,14 +1,47 @@
 import type { Config } from "tailwindcss";
 
-export default {
+const config = {
     darkMode: ["class"],
     content: [
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/**/*.{ts,tsx}",
   ],
   theme: {
+  	container: {
+  		center: true,
+  		padding: "2rem",
+  		screens: {
+  			"2xl": "1400px",
+  		},
+  	},
   	extend: {
+  		animation: {
+  			"shimmer-slide": "shimmer-slide var(--speed) ease-in-out infinite alternate",
+  			"spin-around": "spin-around calc(var(--speed) * 2) infinite linear",
+  		},
+  		keyframes: {
+  			"spin-around": {
+  				"0%": {
+  					transform: "translateZ(0) rotate(0)",
+  				},
+  				"15%, 35%": {
+  					transform: "translateZ(0) rotate(90deg)",
+  				},
+  				"65%, 85%": {
+  					transform: "translateZ(0) rotate(270deg)",
+  				},
+  				"100%": {
+  					transform: "translateZ(0) rotate(360deg)",
+  				},
+  			},
+  			"shimmer-slide": {
+  				to: {
+  					transform: "translate(calc(100cqw - 100%), 0)",
+  				},
+  			},
+  		},
   		colors: {
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
@@ -60,3 +93,5 @@ export default {
   },
   plugins: [require("tailwindcss-animate")],
 } satisfies Config;
+
+export default config;

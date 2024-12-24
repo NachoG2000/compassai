@@ -77,7 +77,7 @@ type ResultCategory = {
 };
 
 export async function createResultCategory(
-  resultId: number,
+  resultId: string,
   category: ResultCategory
 ) {
   console.log('[Results DB] Creating result category for result:', resultId);

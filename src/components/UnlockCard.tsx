@@ -4,7 +4,7 @@ import { Check, Lock, Sparkles } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 
 interface UnlockCardProps {
-  resultId: number
+  resultId: string
 }
 
 export function UnlockCard({ resultId }: UnlockCardProps) {

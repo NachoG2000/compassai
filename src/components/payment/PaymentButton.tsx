@@ -5,7 +5,7 @@ import { useState } from "react"
 
 interface PaymentButtonProps {
   amount: number
-  resultId?: number
+  resultId: string
   children?: React.ReactNode
   className?: string
 }

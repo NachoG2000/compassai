@@ -35,7 +35,7 @@ interface CategoryCardProps {
   }
   index: number
   isPaid: boolean
-  resultId: number
+  resultId: string
 }
 
 function getMatchColor(percentage: number | null) {
