@@ -1,10 +1,4 @@
 import { ChatOpenAI } from "@langchain/openai";
-import { Database } from "@/database.types";
-
-type Career = {
-  id: number;
-  titulo: string;
-};
 
 type CategoryResult = {
   results_categories: Array<{

@@ -5,12 +5,11 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Progress } from "@/components/ui/progress"
 import { Label } from "@/components/ui/label"
-import { User, Lightbulb, Brain, CheckCircle, Loader2 } from "lucide-react"
+import { User, Lightbulb, Brain, CheckCircle, Loader2, UserIcon, BrainIcon, HammerIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { useState, useRef } from "react"
 import { useRouter } from "next/navigation";
 import { processResults } from "@/app/actions/process-results";
-import { toast } from "@/hooks/use-toast"; // Asumiendo que usas sonner para notificaciones
 import { createClient } from "@/utils/supabase/client"
 
 // Mock data for the questionnaire phases
@@ -247,59 +246,6 @@ const phases = [
   }
 ]
 
-const phasesAux = [
-    {
-        id: "personalidad",
-        title: "Personalidad",
-        iconName: "User",
-        description: "Evaluación de rasgos de personalidad (Big Five + DISC)",
-        questions: [
-            {
-                id: "p1",
-                text: "Disfruto participar en eventos sociales y conocer nuevas personas.",
-                category: "Extraversión / Sociabilidad"
-            },
-            {
-                id: "p2",
-                text: "Me considero una persona comprensiva y procuro llevarme bien con todos.",
-                category: "Amabilidad / Cooperación"
-            }
-        ]
-    },
-    {
-        id: "intereses",
-        title: "Intereses Vocacionales",
-        iconName: "Lightbulb",
-        description: "Evaluación RIASEC + Strong Interest Inventory",
-        questions: [
-            {
-                id: "i1",
-                text: "Me gusta trabajar al aire libre, con maquinaria o herramientas.",
-                category: "Realista (RIASEC)"
-            }
-        ]
-    },
-    {
-        id: "habilidades",
-        title: "Habilidades",
-        iconName: "Brain",
-        description: "Evaluación de aptitudes (basado en DAT-5)",
-        questions: [
-            {
-                id: "h1",
-                text: "Comprendo y resumo textos complejos con relativa facilidad.",
-                category: "Razonamiento Verbal"
-            }
-        ]
-    },
-    {
-        id: "resumen",
-        title: "Resumen",
-        iconName: "CheckCircle",
-        description: "Revisión final de tus respuestas"
-    }
-]
-
 const ratingOptions = [
     { value: 1, label: "Muy en desacuerdo", emoji: "😣" },
     { value: 2, label: "En desacuerdo", emoji: "😕" },
@@ -313,34 +259,6 @@ type Answers = {
   [questionId: string]: number;
 }
 
-// Añadir estas constantes
-const provincias = [
-  "Buenos Aires",
-  "CABA",
-  "Catamarca",
-  "Chaco",
-  "Chubut",
-  "Córdoba",
-  "Corrientes",
-  "Entre Ríos",
-  "Formosa",
-  "Jujuy",
-  "La Pampa",
-  "La Rioja",
-  "Mendoza",
-  "Misiones",
-  "Neuquén",
-  "Río Negro",
-  "Salta",
-  "San Juan",
-  "San Luis",
-  "Santa Cruz",
-  "Santa Fe",
-  "Santiago del Estero",
-  "Tierra del Fuego",
-  "Tucumán"
-]
-
 type Filters = {
   modalidad: "distancia" | "presencial";
   provincia?: string;
@@ -349,30 +267,7 @@ type Filters = {
   duracionMax: number;
 }
 
-function answersToText(answers: Answers, phases: typeof phasesAux): string {
-  const allQuestions = phases
-    .filter(phase => phase.questions)
-    .flatMap(phase => phase.questions || []);
-    
-  const getRatingLabel = (value: number) => {
-    const option = ratingOptions.find(opt => opt.value === value);
-    return option ? option.label : 'Sin respuesta';
-  };
-
-  const formattedAnswers = Object.entries(answers)
-    .map(([questionId, value]) => {
-      const question = allQuestions.find(q => q.id === questionId);
-      if (!question) return null;
-      
-      return `${questionId}) ${question.text}: ${getRatingLabel(value)}`;
-    })
-    .filter(Boolean)
-    .join('\n');
-
-  return formattedAnswers;
-}
-
-export default function CuestionarioPage() {
+export default function QuestionarioPage() {
   const [currentPhase, setCurrentPhase] = useState("personalidad")
   const [answers, setAnswers] = useState<Answers>({})
   const topRef = useRef<HTMLDivElement>(null)
@@ -395,15 +290,9 @@ export default function CuestionarioPage() {
       
       if (!user) {
         console.error("[Cliente] No se encontró usuario autenticado");
-        toast({
-          variant: "destructive",
-          title: "Error",
-          description: "No se encontró un usuario autenticado"
-        });
         return;
       }
       
-      // Crear una versión simplificada de phases sin los iconos
       const simplifiedPhases = phases.map(({ iconName, ...rest }) => rest);
       
       const result = await processResults(
@@ -417,11 +306,6 @@ export default function CuestionarioPage() {
       
     } catch (error) {
       console.error("[Cliente] Error:", error);
-      toast({
-        variant: "destructive",
-        title: "Error",
-        description: "Hubo un error al procesar tus resultados. Por favor intenta nuevamente."
-      });
     } finally {
       setIsProcessing(false);
     }
@@ -457,6 +341,19 @@ export default function CuestionarioPage() {
     Brain,
     CheckCircle
   };
+
+  const renderIcon = (phase: number) => {
+    switch (phase) {
+      case 1:
+        return <UserIcon className="h-6 w-6" />
+      case 2:
+        return <BrainIcon className="h-6 w-6" />
+      case 3:
+        return <HammerIcon className="h-6 w-6" />
+      default:
+        return null // No icono para la fase de resumen
+    }
+  }
 
   return (
     <div className="container max-w-3xl py-6 px-4 md:px-6" ref={topRef}>

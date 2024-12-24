@@ -1,9 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
 import { ParsedProfile } from "@/utils/profile-parser"
 import { Lock } from "lucide-react"
-import Link from "next/link"
 import { PaymentButton } from "./payment/PaymentButton"
 
 interface UserProfileProps {

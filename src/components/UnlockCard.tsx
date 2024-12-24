@@ -16,9 +16,9 @@ export function UnlockCard({ resultId }: UnlockCardProps) {
       <CardContent className="space-y-6">
         <div className="space-y-4">
           <div className="flex items-center gap-2">
-            <span className="line-through text-muted-foreground text-sm">$200</span>
-            <span className="font-bold text-lg">$100</span>
-            <span className="text-sm text-muted-foreground">(50% off)</span>
+            <span className="line-through text-muted-foreground text-sm">$11.999</span>
+            <span className="font-bold text-lg">$2.999</span>
+            <span className="text-sm text-muted-foreground">(75% off)</span>
             <Badge variant="outline" className="ml-2">
               <Sparkles className="h-3 w-3 mr-1" />
               Oferta por tiempo limitado

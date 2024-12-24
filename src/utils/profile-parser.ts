@@ -1,8 +1,3 @@
-type ProfileSection = {
-  title: string;
-  content: string[];
-};
-
 export type ParsedProfile = {
   resumenGeneral: string;
   competenciasPrincipales: string[];

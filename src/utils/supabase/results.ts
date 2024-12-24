@@ -1,5 +1,4 @@
 import { createClient } from "@/utils/supabase/server";
-import { Database } from "@/database.types";
 
 export type ResultFilters = {
   modalidad: "distancia" | "presencial";

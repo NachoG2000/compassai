@@ -1,6 +1,4 @@
 import { Metadata } from "next"
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
-import { Brain } from 'lucide-react'
 import { createClient } from "@/utils/supabase/server"
 import { redirect } from "next/navigation"
 import { CategoryCard } from "@/components/CategoryCard"

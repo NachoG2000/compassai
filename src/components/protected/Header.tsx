@@ -1,6 +1,5 @@
 'use client'
 
-import { useState, useEffect } from 'react'
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import {
   DropdownMenu,
@@ -24,25 +23,6 @@ type userData = {
 export default function Header({ user }: { user: userData }) {
   const router = useRouter()
   const supabase = createClient()
-  const [avatarUrl, setAvatarUrl] = useState<string | null>(null)
-
-  useEffect(() => {
-    async function fetchAvatar() {
-      const { data: { user } } = await supabase.auth.getUser()
-      if (!user) return
-      const { data: profile } = await supabase
-        .from('profiles')
-        .select('avatar_url')
-        .eq('id', user.id)
-        .single()
-      
-      if (profile?.avatar_url) {
-        const encodedUrl = encodeURI(profile.avatar_url)
-        setAvatarUrl(encodedUrl)
-      }
-    }
-    fetchAvatar()
-  }, [])
 
   const handleSignOut = async () => {
     await supabase.auth.signOut()

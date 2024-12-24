@@ -2,6 +2,16 @@ import { redirect } from 'next/navigation'
 import { createClient } from '@/utils/supabase/server'
 import Header from '@/components/protected/Header'
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type userData = {
+  id: string
+  email?: string
+  user_metadata?: {
+    avatar_url?: string
+    full_name?: string
+  }
+}
+
 export default async function ProtectedLayout({
   children,
 }: {

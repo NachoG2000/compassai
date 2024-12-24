@@ -2,7 +2,7 @@ import { ChatOpenAI } from "@langchain/openai";
 import { OpenAIEmbeddings } from "@langchain/openai";
 import { SupabaseVectorStore } from "@langchain/community/vectorstores/supabase";
 import { createClient } from "@/utils/supabase/server";
-import { ResultAnswers, ResultFilters } from "../supabase/results";
+import { ResultFilters } from "../supabase/results";
 
 export async function findMatchingCareers(
   userProfile: string,

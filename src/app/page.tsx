@@ -1,8 +1,4 @@
-import Image from 'next/image'
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
-import { Compass, UserCheck, Shield, Zap, Menu, Bell, Settings, Lightbulb } from 'lucide-react'
+import { Compass, UserCheck, Shield, Zap, Lightbulb } from 'lucide-react'
 import Link from 'next/link'
 import { TypingAnimation } from "@/components/TypingAnimation"
 import { Section } from "@/components/Section"

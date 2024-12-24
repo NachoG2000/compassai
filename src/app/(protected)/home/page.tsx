@@ -3,7 +3,6 @@ import { Button } from "@/components/ui/button"
 import {
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
   CardTitle,
   CardFooter,
@@ -35,6 +34,7 @@ interface Category {
 
 interface BestMatch {
   category: Category | null;
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
   bestCareer: any | null;
 }
 

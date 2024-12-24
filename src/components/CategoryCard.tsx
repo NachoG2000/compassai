@@ -4,7 +4,6 @@ import { useState } from 'react'
 import { Button } from "@/components/ui/button"
 import {
   Card,
-  CardContent,
   CardDescription,
   CardFooter,
   CardHeader,
@@ -14,7 +13,6 @@ import { Badge } from "@/components/ui/badge"
 import { ChevronDown, ChevronUp, Briefcase, GraduationCap, Lock } from 'lucide-react'
 import { CareerCard } from "@/components/CareerCard"
 import { PaymentButton } from "@/components/payment/PaymentButton"
-import { cn } from "@/lib/utils"
 
 interface CategoryCardProps {
   category: {

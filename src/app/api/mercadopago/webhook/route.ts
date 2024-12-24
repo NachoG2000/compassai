@@ -16,12 +16,12 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    // Verificar que la firma coincida (implementar lógica de verificación)
-    const isValidSignature = verifyWebhookSignature(signature, await request.text())
-    if (!isValidSignature) {
-      console.error('Invalid signature')
-      return NextResponse.json({ error: 'Invalid signature' }, { status: 401 })
-    }
+    // // Verificar que la firma coincida (implementar lógica de verificación)
+    // const isValidSignature = verifyWebhookSignature(signature, await request.text())
+    // if (!isValidSignature) {
+    //   console.error('Invalid signature')
+    //   return NextResponse.json({ error: 'Invalid signature' }, { status: 401 })
+    // }
 
     const body: { data: { id: string } } = await request.json();
     const supabase = await createClient();
@@ -92,8 +92,8 @@ export async function POST(request: Request) {
 }
 
 // Función para verificar la firma del webhook
-function verifyWebhookSignature(signature: string, payload: string): boolean {
-  // Implementar la lógica de verificación de firma según la documentación de MercadoPago
-  // https://www.mercadopago.com.ar/developers/es/guides/notifications/webhooks
-  return true // Por ahora retornamos true
-} 
+// function verifyWebhookSignature(signature: string, payload: string): boolean {
+//   // Implementar la lógica de verificación de firma según la documentación de MercadoPago
+//   // https://www.mercadopago.com.ar/developers/es/guides/notifications/webhooks
+//   return true // Por ahora retornamos true
+// } 
