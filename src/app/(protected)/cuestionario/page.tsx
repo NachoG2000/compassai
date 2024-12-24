@@ -470,7 +470,7 @@ export default function CuestionarioPage() {
       <Tabs value={currentPhase} className="space-y-6">
         <div className="flex items-center justify-between">
           <TabsList className="grid w-full grid-cols-4 lg:w-auto" aria-hidden="true">
-            {phasesAux.map((phase) => (
+            {phases.map((phase) => (
               <TabsTrigger 
                 key={phase.id} 
                 value={phase.id}
@@ -487,7 +487,7 @@ export default function CuestionarioPage() {
           />
         </div>
 
-        {phasesAux.slice(0, -1).map((phase) => (
+        {phases.slice(0, -1).map((phase) => (
           <TabsContent key={phase.id} value={phase.id}>
             <Card>
               <CardHeader>
