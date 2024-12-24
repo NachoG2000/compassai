@@ -15,7 +15,7 @@ export async function findMatchingCareers(
 
     const vectorStore = new SupabaseVectorStore(
       new OpenAIEmbeddings({  
-        openAIApiKey: process.env.NEXT_PUBLIC_OPENAI_API_KEY
+        openAIApiKey: process.env.OPENAI_API_KEY
       }), 
       {
         client,
@@ -59,7 +59,7 @@ export async function findMatchingCareers(
 export async function generateProfile(answers: string): Promise<string> {
   try {
     const llm = new ChatOpenAI({
-      openAIApiKey: process.env.NEXT_PUBLIC_OPENAI_API_KEY,
+      openAIApiKey: process.env.OPENAI_API_KEY,
       modelName: "gpt-4o-mini",
       temperature: 0.7
     });

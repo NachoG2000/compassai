@@ -10,7 +10,7 @@ export default function Home() {
     <div className="flex flex-col min-h-screen">
       <header className="border-b bg-white">
         <div className="container mx-auto px-4">
-          <div className="flex items-center h-16">
+          <div className="flex justify-centerx items-center h-16">
             <Link href="/" className="flex items-center space-x-2">
               <Compass className="h-6 w-6" />
               <span className="font-bold text-xl">Compass AI</span>
@@ -35,7 +35,7 @@ export default function Home() {
               <span className="block mt-2">con nuestra IA avanzada</span>
             </h1>
             <p className="text-xl text-muted-foreground">
-              Transforma tus intereses en oportunidades concretas
+              Encuentra tu camino profesional
             </p>
             <div className="relative justify-center flex items-center gap-4">
               <Link href="/home">

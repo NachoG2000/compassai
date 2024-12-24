@@ -25,7 +25,7 @@ export async function generateCareerCategories(
   careers: Array<{ id: number; titulo: string; }>
 ): Promise<CategoryResult> {
   const llm = new ChatOpenAI({
-    openAIApiKey: process.env.NEXT_PUBLIC_OPENAI_API_KEY,
+    openAIApiKey: process.env.OPENAI_API_KEY,
     modelName: "gpt-4o-mini",
     temperature: 0.7
   });

@@ -165,7 +165,7 @@ export default async function HomePage() {
                         </Link>
                       </Button>
                       <PaymentButton
-                        amount={100}
+                        amount={2999}
                         resultId={result.id.toString()}
                       >
                         <CreditCard className="mr-2 h-4 w-4" />

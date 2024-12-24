@@ -135,7 +135,7 @@ export function CategoryCard({ category, index, isPaid, resultId }: CategoryCard
       ) : isSecondCategory ? (
         <CardFooter>
           <PaymentButton
-            amount={100}
+            amount={2999}
             resultId={resultId}
             className="w-full"
           >
