@@ -8,7 +8,7 @@ import {
   CardFooter,
 } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { PlusCircle, Lock, FileText, CreditCard, CalendarDays } from "lucide-react"
+import { PlusCircle, Lock, FileText, CreditCard, CalendarDays, ArrowRight } from "lucide-react"
 import Link from "next/link"
 import { createClient } from "@/utils/supabase/server"
 import { formatDate } from "@/lib/utils"
@@ -106,79 +106,103 @@ export default async function HomePage() {
 
   return (
     <div className="p-6 space-y-6">
-      <div className="flex items-center justify-between">
-        <h1 className="text-3xl font-bold">Dashboard</h1>
-        <Button asChild>
-          <Link href="/cuestionario">
-            <PlusCircle className="mr-2 h-4 w-4" />
-            Nuevo Test
-          </Link>
-        </Button>
-      </div>
+      {results.length === 0 ? (
+        <Card className="w-full max-w-2xl mx-auto mt-12">
+          <CardHeader className="text-center">
+            <CardTitle className="text-2xl">¡Comienza tu viaje vocacional!</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-6">
+            <p className="text-muted-foreground text-center">
+              Aún no has realizado ningún test vocacional. Descubre tu camino profesional 
+              ideal tomando nuestro test completo.
+            </p>
+            <div className="flex justify-center">
+              <Button asChild size="lg">
+                <Link href="/cuestionario" className="flex items-center">
+                  Realizar mi primer test
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+      ) : (
+        <>
+          <div className="flex items-center justify-between">
+            <h1 className="text-3xl font-bold">Dashboard</h1>
+            <Button asChild>
+              <Link href="/cuestionario">
+                <PlusCircle className="mr-2 h-4 w-4" />
+                Nuevo Test
+              </Link>
+            </Button>
+          </div>
 
-      <div>
-        <div className="mb-4">
-          <h2 className="text-xl font-semibold">Mis Tests Vocacionales</h2>
-          <p className="text-sm text-muted-foreground">
-            Historial de tests realizados y sus resultados
-          </p>
-        </div>
+          <div>
+            <div className="mb-4">
+              <h2 className="text-xl font-semibold">Mis Tests Vocacionales</h2>
+              <p className="text-sm text-muted-foreground">
+                Historial de tests realizados y sus resultados
+              </p>
+            </div>
 
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {results.map((result) => (
-            <Card key={result.id} className="flex flex-col">
-              <CardHeader>
-                <div className="flex items-start justify-between">
-                  <div className="space-y-1">
-                    <CardTitle className="text-base">{result.type}</CardTitle>
-                    <div className="flex items-center text-sm text-muted-foreground">
-                      <CalendarDays className="mr-1 h-4 w-4" />
-                      {result.date ? formatDate(result.date) : 'Fecha no disponible'}
+            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {results.map((result) => (
+                <Card key={result.id} className="flex flex-col">
+                  <CardHeader>
+                    <div className="flex items-start justify-between">
+                      <div className="space-y-1">
+                        <CardTitle className="text-base">{result.type}</CardTitle>
+                        <div className="flex items-center text-sm text-muted-foreground">
+                          <CalendarDays className="mr-1 h-4 w-4" />
+                          {result.date ? formatDate(result.date) : 'Fecha no disponible'}
+                        </div>
+                      </div>
+                      <Badge variant={result.status === "paid" ? "secondary" : "outline"}>
+                        {result.status === "paid" ? "Pagado" : "Completado"}
+                      </Badge>
                     </div>
-                  </div>
-                  <Badge variant={result.status === "paid" ? "secondary" : "outline"}>
-                    {result.status === "paid" ? "Pagado" : "Completado"}
-                  </Badge>
-                </div>
-              </CardHeader>
-              <CardContent>
-                <div className="flex items-center gap-2 font-medium">
-                  {result.status === "unpaid" && <Lock className="h-4 w-4 text-muted-foreground" />}
-                  {result.result}
-                </div>
-              </CardContent>
-              <CardFooter className="mt-auto pt-6">
-                <div className="flex w-full flex-col gap-2">
-                  {result.status === "paid" ? (
-                    <Button asChild variant="outline" className="w-full">
-                      <Link href={`/resultados/${result.id}`}>
-                        <FileText className="mr-2 h-4 w-4" />
-                        Ver Resultados Completos
-                      </Link>
-                    </Button>
-                  ) : (
-                    <>
-                      <Button asChild variant="outline" className="w-full">
-                        <Link href={`/resultados/${result.id}`}>
-                          <FileText className="mr-2 h-4 w-4" />
-                          Vista Previa
-                        </Link>
-                      </Button>
-                      <PaymentButton
-                        amount={2999}
-                        resultId={result.id.toString()}
-                      >
-                        <CreditCard className="mr-2 h-4 w-4" />
-                        Pagar
-                      </PaymentButton>
-                    </>
-                  )}
-                </div>
-              </CardFooter>
-            </Card>
-          ))}
-        </div>
-      </div>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="flex items-center gap-2 font-medium">
+                      {result.status === "unpaid" && <Lock className="h-4 w-4 text-muted-foreground" />}
+                      {result.result}
+                    </div>
+                  </CardContent>
+                  <CardFooter className="mt-auto pt-6">
+                    <div className="flex w-full flex-col gap-2">
+                      {result.status === "paid" ? (
+                        <Button asChild variant="outline" className="w-full">
+                          <Link href={`/resultados/${result.id}`}>
+                            <FileText className="mr-2 h-4 w-4" />
+                            Ver Resultados Completos
+                          </Link>
+                        </Button>
+                      ) : (
+                        <>
+                          <Button asChild variant="outline" className="w-full">
+                            <Link href={`/resultados/${result.id}`}>
+                              <FileText className="mr-2 h-4 w-4" />
+                              Vista Previa
+                            </Link>
+                          </Button>
+                          <PaymentButton
+                            amount={199}
+                            resultId={result.id.toString()}
+                          >
+                            <CreditCard className="mr-2 h-4 w-4" />
+                            Pagar
+                          </PaymentButton>
+                        </>
+                      )}
+                    </div>
+                  </CardFooter>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </>
+      )}
     </div>
   )
 }
