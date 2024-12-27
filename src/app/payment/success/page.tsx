@@ -25,19 +25,34 @@ export default function SuccessPage({
   const [paymentId, setPaymentId] = useState<string>('')
 
   useEffect(() => {
-    // Inicializar estados después del montaje
+    // Add detailed logging
+    console.log('[SuccessPage] Initializing with searchParams:', {
+      status: searchParams.status,
+      collection_status: searchParams.collection_status,
+      payment_id: searchParams.payment_id,
+      collection_id: searchParams.collection_id,
+      preference_id: searchParams.preference_id
+    })
+
     const status = searchParams.status
     const collectionStatus = searchParams.collection_status
     const pId = searchParams.payment_id || searchParams.collection_id
 
     const isApproved = status === 'approved' || collectionStatus === 'approved'
     
+    console.log('[SuccessPage] Payment validation:', {
+      status,
+      collectionStatus,
+      paymentId: pId,
+      isApproved
+    })
+    
     setIsValidPayment(isApproved)
     setPaymentId(pId || '')
     setInitialized(true)
 
-    // Actualizar el pago si es válido
     if (isApproved && pId) {
+      console.log('[SuccessPage] Attempting to update payment')
       fetch('/api/update-payment', {
         method: 'POST',
         headers: {
@@ -48,18 +63,38 @@ export default function SuccessPage({
           status: 'approved',
           preference_id: searchParams.preference_id
         })
-      }).catch(console.error)
+      })
+      .then(async (res) => {
+        const data = await res.json()
+        console.log('[SuccessPage] Update payment response:', {
+          status: res.status,
+          data
+        })
+        if (!res.ok) {
+          console.error('[SuccessPage] Failed to update payment:', data)
+        }
+      })
+      .catch(error => {
+        console.error('[SuccessPage] Error updating payment:', error)
+      })
     }
   }, [searchParams])
 
   useEffect(() => {
     if (initialized) {
+      console.log('[SuccessPage] Navigation check:', {
+        initialized,
+        isValidPayment
+      })
+      
       if (!isValidPayment) {
+        console.log('[SuccessPage] Invalid payment - redirecting to error')
         router.push('/error')
         return
       }
 
       const timer = setTimeout(() => {
+        console.log('[SuccessPage] Success timeout complete - redirecting to home')
         router.push('/home')
       }, 5000)
 
