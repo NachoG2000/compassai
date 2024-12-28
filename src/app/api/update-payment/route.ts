@@ -10,15 +10,38 @@ export async function POST(request: Request) {
     console.log('[update-payment] Request body:', body)
     
     const { payment_id, status, preference_id } = body
+
+    // Validate required fields
+    if (!payment_id || !status || !preference_id) {
+      console.error('[update-payment] Missing required fields:', { payment_id, status, preference_id })
+      return NextResponse.json(
+        { error: 'Missing required fields' },
+        { status: 400 }
+      )
+    }
+
     const supabase = await createClient()
 
-    // Log the search parameters
-    console.log('[update-payment] Searching for result with preference_id:', preference_id)
+    // First check if payment was already processed
+    const { data: existingPayment } = await supabase
+      .from('payments')
+      .select('id, status')
+      .eq('payment_id', payment_id)
+      .single()
 
-    // Buscar el resultado usando preference_id
+    if (existingPayment) {
+      console.log('[update-payment] Payment already processed:', existingPayment)
+      return NextResponse.json({ 
+        message: 'Payment already processed',
+        status: existingPayment.status 
+      })
+    }
+
+    // Then look for the result
+    console.log('[update-payment] Searching result with preference_id:', preference_id)
     const { data: result, error: prefError } = await supabase
       .from('results')
-      .select('id')
+      .select('id, status')
       .eq('preference_id', preference_id)
       .single()
 
@@ -27,10 +50,10 @@ export async function POST(request: Request) {
       error: prefError?.message
     })
 
-    if (prefError) {
+    if (prefError || !result) {
       console.error('[update-payment] Error fetching result:', prefError)
       return NextResponse.json(
-        { error: 'Result not found', details: prefError.message },
+        { error: 'Result not found', details: prefError?.message },
         { status: 404 }
       )
     }

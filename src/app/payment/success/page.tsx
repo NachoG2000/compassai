@@ -23,35 +23,46 @@ export default function SuccessPage({
   const [initialized, setInitialized] = useState(false)
   const [isValidPayment, setIsValidPayment] = useState(false)
   const [paymentId, setPaymentId] = useState<string>('')
+  const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
-    // Add detailed logging
-    console.log('[SuccessPage] Initializing with searchParams:', {
-      status: searchParams.status,
-      collection_status: searchParams.collection_status,
-      payment_id: searchParams.payment_id,
-      collection_id: searchParams.collection_id,
-      preference_id: searchParams.preference_id
-    })
-
+    // Log all incoming parameters immediately
+    console.log('[SuccessPage] URL:', window.location.href)
+    console.log('[SuccessPage] Raw searchParams:', searchParams)
+    
     const status = searchParams.status
     const collectionStatus = searchParams.collection_status
     const pId = searchParams.payment_id || searchParams.collection_id
+    const preferenceId = searchParams.preference_id
+
+    // Validate all required parameters
+    if (!pId) {
+      console.error('[SuccessPage] Missing payment_id/collection_id')
+      setError('Missing payment identifier')
+      return
+    }
+
+    if (!preferenceId) {
+      console.error('[SuccessPage] Missing preference_id')
+      setError('Missing preference identifier')
+      return
+    }
 
     const isApproved = status === 'approved' || collectionStatus === 'approved'
-    
-    console.log('[SuccessPage] Payment validation:', {
+    console.log('[SuccessPage] Payment state:', {
       status,
       collectionStatus,
       paymentId: pId,
+      preferenceId,
       isApproved
     })
     
     setIsValidPayment(isApproved)
-    setPaymentId(pId || '')
+    setPaymentId(pId)
     setInitialized(true)
 
-    if (isApproved && pId) {
+    // Only attempt update if we have all required data
+    if (isApproved && pId && preferenceId) {
       console.log('[SuccessPage] Attempting to update payment')
       fetch('/api/update-payment', {
         method: 'POST',
@@ -61,49 +72,74 @@ export default function SuccessPage({
         body: JSON.stringify({ 
           payment_id: pId,
           status: 'approved',
-          preference_id: searchParams.preference_id
+          preference_id: preferenceId
         })
       })
       .then(async (res) => {
         const data = await res.json()
         console.log('[SuccessPage] Update payment response:', {
           status: res.status,
+          ok: res.ok,
           data
         })
+        
         if (!res.ok) {
           console.error('[SuccessPage] Failed to update payment:', data)
+          setError(`Failed to update payment: ${data.error || 'Unknown error'}`)
         }
       })
       .catch(error => {
         console.error('[SuccessPage] Error updating payment:', error)
+        setError(`Network error: ${error.message}`)
       })
     }
   }, [searchParams])
 
   useEffect(() => {
     if (initialized) {
-      console.log('[SuccessPage] Navigation check:', {
+      console.log('[SuccessPage] Navigation state:', {
         initialized,
-        isValidPayment
+        isValidPayment,
+        error
       })
       
-      if (!isValidPayment) {
-        console.log('[SuccessPage] Invalid payment - redirecting to error')
-        router.push('/error')
+      // Only redirect to error if we're sure it's invalid
+      if (!isValidPayment && error) {
+        console.log('[SuccessPage] Redirecting to error due to:', error)
+        // router.push('/error')
         return
       }
 
+      // Set a longer timeout for production to ensure the update completes
       const timer = setTimeout(() => {
-        console.log('[SuccessPage] Success timeout complete - redirecting to home')
+        console.log('[SuccessPage] Redirecting to home')
         router.push('/home')
-      }, 5000)
+      }, process.env.NODE_ENV === 'production' ? 8000 : 5000)
 
       return () => clearTimeout(timer)
     }
-  }, [initialized, isValidPayment, router])
+  }, [initialized, isValidPayment, error, router])
 
-  if (!initialized || !isValidPayment) {
-    return null
+  // Show loading state instead of null
+  if (!initialized) {
+    return (
+      <div className="flex items-center justify-center min-h-screen">
+        <p className="text-gray-500">Verificando pago...</p>
+      </div>
+    )
+  }
+
+  // Show error state if something went wrong
+  if (error) {
+    return (
+      <div className="flex flex-col items-center justify-center min-h-screen p-4">
+        <h1 className="text-xl font-bold text-red-500 mb-4">Error de Procesamiento</h1>
+        <p className="text-gray-600 mb-4">{error}</p>
+        <Button onClick={() => router.push('/home')}>
+          Volver al Inicio
+        </Button>
+      </div>
+    )
   }
 
   return (
