@@ -1,25 +1,15 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { useRouter } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { CheckCircle } from "lucide-react"
 
-interface SuccessPageProps {
-  searchParams: {
-    status?: string
-    collection_status?: string
-    payment_id?: string
-    collection_id?: string
-    preference_id?: string
-  }
-}
-
-export default function SuccessPage({
-  searchParams,
-}: SuccessPageProps) {
+export default function SuccessPage() {
   const router = useRouter()
+  const searchParams = useSearchParams()
+  
   const [initialized, setInitialized] = useState(false)
   const [isValidPayment, setIsValidPayment] = useState(false)
   const [paymentId, setPaymentId] = useState<string>('')
@@ -28,12 +18,20 @@ export default function SuccessPage({
   useEffect(() => {
     // Log all incoming parameters immediately
     console.log('[SuccessPage] URL:', window.location.href)
-    console.log('[SuccessPage] Raw searchParams:', searchParams)
     
-    const status = searchParams.status
-    const collectionStatus = searchParams.collection_status
-    const pId = searchParams.payment_id || searchParams.collection_id
-    const preferenceId = searchParams.preference_id
+    // Get params using the hook
+    const status = searchParams.get('status')
+    const collectionStatus = searchParams.get('collection_status')
+    const pId = searchParams.get('payment_id') || searchParams.get('collection_id')
+    const preferenceId = searchParams.get('preference_id')
+
+    console.log('[SuccessPage] Search params:', {
+      status,
+      collectionStatus,
+      payment_id: searchParams.get('payment_id'),
+      collection_id: searchParams.get('collection_id'),
+      preference_id: preferenceId
+    })
 
     // Validate all required parameters
     if (!pId) {
