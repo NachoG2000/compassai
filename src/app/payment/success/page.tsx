@@ -1,12 +1,12 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useState, Suspense } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { CheckCircle } from "lucide-react"
 
-export default function SuccessPage() {
+function PaymentSuccessContent() {
   const router = useRouter()
   const searchParams = useSearchParams()
   
@@ -168,5 +168,20 @@ export default function SuccessPage() {
         </Button>
       </Card>
     </div>
+  )
+}
+
+// Main component wrapped in Suspense
+export default function SuccessPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="flex items-center justify-center min-h-screen">
+          <p className="text-gray-500">Cargando...</p>
+        </div>
+      }
+    >
+      <PaymentSuccessContent />
+    </Suspense>
   )
 } 
