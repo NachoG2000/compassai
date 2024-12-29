@@ -116,7 +116,7 @@ export function CategoryCard({ category, index, isPaid, resultId }: CategoryCard
             ) : (
               <>
                 <ChevronDown className="mr-2 h-4 w-4" />
-                Carreras en Universidades Argentinas ({category.careers.length})
+                Ver Carreras ({category.careers.length})
               </>
             )}
           </Button>
@@ -135,7 +135,7 @@ export function CategoryCard({ category, index, isPaid, resultId }: CategoryCard
       ) : isSecondCategory ? (
         <CardFooter>
           <PaymentButton
-            amount={2999}
+            amount={199}
             resultId={resultId}
             className="w-full"
           >

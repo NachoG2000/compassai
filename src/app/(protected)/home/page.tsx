@@ -158,7 +158,7 @@ export default async function HomePage() {
                           {result.date ? formatDate(result.date) : 'Fecha no disponible'}
                         </div>
                       </div>
-                      <Badge variant={result.status === "paid" ? "secondary" : "outline"}>
+                      <Badge variant={result.status === "paid" ? "success" : "outline"}>
                         {result.status === "paid" ? "Pagado" : "Completado"}
                       </Badge>
                     </div>

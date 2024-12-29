@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Host
+Host: https://compasscarreras.com
+
+# Sitemaps
+Sitemap: https://compasscarreras.com/sitemap.xml 

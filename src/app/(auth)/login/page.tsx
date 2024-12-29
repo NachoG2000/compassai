@@ -16,7 +16,7 @@ export default function LoginPage() {
         </div>
       </header>
       <div className="container relative min-h-[calc(100vh-3.5rem)] flex-col items-center justify-center md:grid lg:max-w-none lg:grid-cols-1 lg:px-0">
-        <div className="mx-auto flex w-full flex-col justify-center space-y-6 sm:w-[350px]">
+        <div className="mx-auto flex w-full flex-col justify-center space-y-6 sm:w-[350px] mt-24 md:mt-0">
           <LoginForm />
         </div>
       </div>

@@ -64,7 +64,7 @@ export async function generateProfile(answers: string): Promise<string> {
       temperature: 0.7
     });
 
-    const prompt = `Eres un experto en crear perfiles de usuario detallados basados en una serie de preguntas y respuestas. Este perfil se utilizará para encontrar similitudes con embeddings de carreras universitarias mediante búsqueda semántica. Tu objetivo es analizar la información proporcionada y generar una descripción narrativa y detallada que capture la esencia del perfil profesional del usuario.
+    const prompt = `Eres un experto en crear perfiles de usuario detallados basados en una serie de preguntas y respuestas. Este perfil se utilizará para encontrar similitudes con embeddings de carreras universitarias mediante búsqueda semántica. Tu objetivo es analizar la información proporcionada y generar una descripción narrativa y detallada que se dirija directamente al usuario, capturando la esencia de su perfil profesional.
 
     Se te proporcionará un conjunto de preguntas y respuestas en el siguiente formato:
     <preguntas_y_respuestas>
@@ -104,7 +104,7 @@ export async function generateProfile(answers: string): Promise<string> {
     - Habilidades sociales + intereses de servicio + capacidades comunicativas
 
     FORMATO DE SALIDA:
-    El perfil debe estar estructurado OBLIGATORIAMENTE usando las siguientes etiquetas XML en el orden especificado:
+    El perfil debe estar estructurado OBLIGATORIAMENTE usando las siguientes etiquetas XML en el orden especificado, y debe dirigirse directamente al usuario usando "tú" y "tu":
 
     1. <perfil_usuario>
        - Etiqueta principal que engloba todo el contenido
@@ -112,10 +112,12 @@ export async function generateProfile(answers: string): Promise<string> {
     2. <resumen_general>
        - Párrafo de 30-50 palabras capturando la esencia del perfil
        - Debe ser cohesivo y fluido
+       - Debe dirigirse directamente al usuario (ej: "Tu perfil muestra que eres una persona...")
        
     3. <competencias_principales>
        - Lista de 5-7 competencias numeradas
        - Cada competencia debe incluir nivel de dominio y evidencia
+       - Usar lenguaje directo (ej: "Demuestras habilidad para...")
        
     4. <areas_de_conocimiento_e_intereses>
        - Lista de 4-6 campos o áreas numeradas
@@ -145,10 +147,10 @@ export async function generateProfile(answers: string): Promise<string> {
     Ejemplo de estructura:
     <perfil_usuario>
       <resumen_general>
-        [Contenido del resumen...]
+        Tu perfil muestra que eres una persona metódica y organizada, con una clara inclinación hacia...
       </resumen_general>
       <competencias_principales>
-        1. **Competencia** - Descripción y nivel...
+        1. **Competencia** - Demuestras un alto nivel en...
         [Resto de competencias...]
       </competencias_principales>
       [Resto de secciones...]

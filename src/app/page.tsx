@@ -1,41 +1,77 @@
+'use client'
+
 import { Compass, UserCheck, Shield, Zap, Lightbulb } from 'lucide-react'
 import Link from 'next/link'
 import { TypingAnimation } from "@/components/TypingAnimation"
 import { Section } from "@/components/Section"
 import { BentoGrid, BentoCard } from "@/components/ui/bento-grid"
 import { ShimmerButton } from "@/components/ui/shimmer-button"
+import { Button } from "@/components/ui/button"
+import { useEffect, useState } from 'react'
+import { createClient } from '@/utils/supabase/client'
 
 export default function Home() {
+  const [isAuthenticated, setIsAuthenticated] = useState(false)
+  const [isLoading, setIsLoading] = useState(true)
+
+  useEffect(() => {
+    const checkAuth = async () => {
+      const supabase = createClient()
+      const { data: { session } } = await supabase.auth.getSession()
+      setIsAuthenticated(!!session)
+      setIsLoading(false)
+    }
+
+    checkAuth()
+  }, [])
+
   return (
     <div className="flex flex-col min-h-screen">
       <header className="border-b bg-white">
         <div className="container mx-auto px-4">
-          <div className="flex justify-centerx items-center h-16">
+          <div className="flex justify-between items-center h-16">
             <Link href="/" className="flex items-center space-x-2">
               <Compass className="h-6 w-6" />
               <span className="font-bold text-xl">Compass AI</span>
             </Link>
+
+            {!isLoading && (
+              <div className="flex items-center gap-4">
+                {isAuthenticated ? (
+                  <Button asChild variant="outline">
+                    <Link href="/home">
+                      Ir al Dashboard
+                    </Link>
+                  </Button>
+                ) : (
+                  <Button asChild variant="outline">
+                    <Link href="/login">
+                      Iniciar Sesión
+                    </Link>
+                  </Button>
+                )}
+              </div>
+            )}
           </div>
         </div>
       </header>
 
       <main className="flex-grow">
-        {/* Hero Section */}
         <Section>
           <div className="flex flex-col items-center text-center max-w-3xl mx-auto space-y-8">
             <h1 className="text-5xl md:text-7xl font-bold tracking-tight">
               <TypingAnimation
                 words={[
-                  { text: "Explora tu futuro", className: "text-violet-600" },
-                  { text: "Descubre tu vocación", className: "text-rose-600" },
-                  { text: "Encuentra tu camino", className: "text-amber-600" }
+                  { text: "Test Vocacional Gratuito", className: "text-violet-600" },
+                  { text: "Descubre tu Carrera", className: "text-rose-600" },
+                  { text: "Orientación Profesional", className: "text-amber-600" }
                 ]}
                 className="text-primary"
               />
-              <span className="block mt-2">con nuestra IA avanzada</span>
+              <span className="block mt-2">con Inteligencia Artificial</span>
             </h1>
             <p className="text-xl text-muted-foreground">
-              Encuentra tu camino profesional
+              Test vocacional profesional que utiliza IA para ayudarte a encontrar tu carrera ideal
             </p>
             <div className="relative justify-center flex items-center gap-4">
               <Link href="/home">
@@ -64,7 +100,7 @@ export default function Home() {
                   <div className="absolute inset-0 bg-gradient-to-br from-violet-100 to-violet-200" />
                 }
                 Icon={UserCheck}
-                description="Conectamos tus valores y metas con carreras que resuenan con tu propósito de vida."
+                description="Conectamos tus valores y metas con carreras que resuenan con tu proyecto de vida."
                 href="/cuestionario"
                 cta="Comenzar ahora"
               />
@@ -106,7 +142,7 @@ export default function Home() {
               </div>
               <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
                 En Compass AI creemos que elegir una carrera es más que tomar una decisión académica: 
-                es encontrar el camino que alinea tus pasiones, habilidades y propósito de vida.
+                es encontrar el camino que alinea tus pasiones, habilidades y proyecto de vida.
               </p>
             </div>
             <BentoGrid className="grid-cols-1 md:grid-cols-2 max-w-4xl mx-auto">
@@ -117,7 +153,7 @@ export default function Home() {
                   <div className="absolute inset-0 bg-gradient-to-br from-rose-100 to-rose-200" />
                 }
                 Icon={Compass}
-                description="Facilitar a las personas el descubrimiento de carreras alineadas con su propósito de vida."
+                description="Facilitar a las personas el descubrimiento de carreras alineadas con su proyecto de vida."
                 href="/nosotros"
                 cta="Conoce más"
               />
@@ -162,9 +198,33 @@ export default function Home() {
         </Section> */}
       </main>
 
-      <footer className="py-8">
-        <div className="container mx-auto px-4 text-center">
-          <p>&copy; {new Date().getFullYear()} Compass AI. Todos los derechos reservados.</p>
+      <footer className="py-8 bg-gray-50">
+        <div className="container mx-auto px-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div>
+              <h3 className="font-semibold mb-4">Compass AI</h3>
+              <p className="text-sm text-muted-foreground">
+                Test vocacional profesional con inteligencia artificial para ayudarte a encontrar tu vocación.
+              </p>
+            </div>
+            <div>
+              <h3 className="font-semibold mb-4">Enlaces Útiles</h3>
+              <ul className="space-y-2 text-sm">
+                <li><Link href="/about">Sobre Nosotros</Link></li>
+                <li><Link href="/privacy">Privacidad</Link></li>
+                <li><Link href="/terms">Términos</Link></li>
+              </ul>
+            </div>
+            <div>
+              <h3 className="font-semibold mb-4">Contacto</h3>
+              <p className="text-sm text-muted-foreground">
+                contacto@compasscarreras.com
+              </p>
+            </div>
+          </div>
+          <div className="mt-8 pt-8 border-t text-center text-sm text-muted-foreground">
+            <p>&copy; {new Date().getFullYear()} Compass AI. Todos los derechos reservados.</p>
+          </div>
         </div>
       </footer>
     </div>

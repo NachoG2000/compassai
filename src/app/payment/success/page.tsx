@@ -17,7 +17,7 @@ function PaymentSuccessContent() {
 
   useEffect(() => {
     // Log all incoming parameters immediately
-    console.log('[SuccessPage] URL:', window.location.href)
+    // console.log('[SuccessPage] URL:', window.location.href)
     
     // Get params using the hook
     const status = searchParams.get('status')
@@ -25,13 +25,13 @@ function PaymentSuccessContent() {
     const pId = searchParams.get('payment_id') || searchParams.get('collection_id')
     const preferenceId = searchParams.get('preference_id')
 
-    console.log('[SuccessPage] Search params:', {
-      status,
-      collectionStatus,
-      payment_id: searchParams.get('payment_id'),
-      collection_id: searchParams.get('collection_id'),
-      preference_id: preferenceId
-    })
+    // console.log('[SuccessPage] Search params:', {
+    //   status,
+    //   collectionStatus,
+    //   payment_id: searchParams.get('payment_id'),
+    //   collection_id: searchParams.get('collection_id'),
+    //   preference_id: preferenceId
+    // })
 
     // Validate all required parameters
     if (!pId) {
@@ -47,13 +47,13 @@ function PaymentSuccessContent() {
     }
 
     const isApproved = status === 'approved' || collectionStatus === 'approved'
-    console.log('[SuccessPage] Payment state:', {
-      status,
-      collectionStatus,
-      paymentId: pId,
-      preferenceId,
-      isApproved
-    })
+    // console.log('[SuccessPage] Payment state:', {
+    //   status,
+    //   collectionStatus,
+    //   paymentId: pId,
+    //   preferenceId,
+    //   isApproved
+    // })
     
     setIsValidPayment(isApproved)
     setPaymentId(pId)
@@ -61,7 +61,7 @@ function PaymentSuccessContent() {
 
     // Only attempt update if we have all required data
     if (isApproved && pId && preferenceId) {
-      console.log('[SuccessPage] Attempting to update payment')
+      // console.log('[SuccessPage] Attempting to update payment')
       fetch('/api/update-payment', {
         method: 'POST',
         headers: {
@@ -75,11 +75,11 @@ function PaymentSuccessContent() {
       })
       .then(async (res) => {
         const data = await res.json()
-        console.log('[SuccessPage] Update payment response:', {
-          status: res.status,
-          ok: res.ok,
-          data
-        })
+        // console.log('[SuccessPage] Update payment response:', {
+        //   status: res.status,
+        //   ok: res.ok,
+        //   data
+        // })
         
         if (!res.ok) {
           console.error('[SuccessPage] Failed to update payment:', data)
@@ -95,22 +95,22 @@ function PaymentSuccessContent() {
 
   useEffect(() => {
     if (initialized) {
-      console.log('[SuccessPage] Navigation state:', {
-        initialized,
-        isValidPayment,
-        error
-      })
+      // console.log('[SuccessPage] Navigation state:', {
+      //   initialized,
+      //   isValidPayment,
+      //   error
+      // })
       
       // Only redirect to error if we're sure it's invalid
       if (!isValidPayment && error) {
-        console.log('[SuccessPage] Redirecting to error due to:', error)
+        // console.log('[SuccessPage] Redirecting to error due to:', error)
         // router.push('/error')
         return
       }
 
       // Set a longer timeout for production to ensure the update completes
       const timer = setTimeout(() => {
-        console.log('[SuccessPage] Redirecting to home')
+        // console.log('[SuccessPage] Redirecting to home')
         router.push('/home')
       }, process.env.NODE_ENV === 'production' ? 8000 : 5000)
 
