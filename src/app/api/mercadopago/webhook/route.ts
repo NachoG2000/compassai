@@ -16,13 +16,6 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    // // Verificar que la firma coincida (implementar lógica de verificación)
-    // const isValidSignature = verifyWebhookSignature(signature, await request.text())
-    // if (!isValidSignature) {
-    //   console.error('Invalid signature')
-    //   return NextResponse.json({ error: 'Invalid signature' }, { status: 401 })
-    // }
-
     const body: { data: { id: string } } = await request.json();
     const supabase = await createClient();
 
@@ -43,6 +36,16 @@ export async function POST(request: Request) {
       id: body.data.id 
     });
 
+    // Obtener el result_id desde external_reference
+    const resultId = payment.external_reference;
+    if (!resultId) {
+      console.error('Missing external_reference in payment')
+      return NextResponse.json(
+        { error: 'Missing external reference' },
+        { status: 400 }
+      )
+    }
+
     // Si el pago está aprobado, actualizar el status del resultado
     if (payment.status === "approved") {
       // Registrar el pago en nuestra base de datos
@@ -50,9 +53,10 @@ export async function POST(request: Request) {
         .from('payments')
         .insert({
           payment_id: body.data.id,
-          result_id: payment.metadata.result_id,
+          result_id: resultId,
           status: payment.status,
-          amount: payment.transaction_amount
+          amount: payment.transaction_amount,
+          external_reference: payment.external_reference
         })
 
       if (paymentError) {
@@ -67,7 +71,7 @@ export async function POST(request: Request) {
       const { error: resultError } = await supabase
         .from('results')
         .update({ status: 'completed' })
-        .eq('id', payment.metadata.result_id)
+        .eq('id', resultId)
 
       if (resultError) {
         console.error('Error updating result:', resultError)

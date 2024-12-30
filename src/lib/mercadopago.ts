@@ -22,6 +22,8 @@ export const createPreference = async (amount: number, resultId: number) => {
           failure: `${process.env.NEXT_PUBLIC_BASE_URL}/payment/failure`,
           pending: `${process.env.NEXT_PUBLIC_BASE_URL}/payment/pending`,
         },
+        notification_url: `${process.env.NEXT_PUBLIC_BASE_URL}/api/mercadopago/webhook`,
+        external_reference: resultId.toString(),
         auto_return: "approved",
         metadata: {
           result_id: resultId
