@@ -488,7 +488,7 @@ export default function QuestionarioPage() {
               {/* Tipo de Institución */}
               <div className="space-y-3">
                 <Label>Tipo de Institución</Label>
-                <div className="flex gap-4">
+                <div className="flex gap-4 flex-wrap">
                 <div className="flex items-center space-x-2">
                     <input
                       type="radio"

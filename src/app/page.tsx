@@ -9,6 +9,7 @@ import { ShimmerButton } from "@/components/ui/shimmer-button"
 import { Button } from "@/components/ui/button"
 import { useEffect, useState } from 'react'
 import { createClient } from '@/utils/supabase/client'
+import { Footer } from '@/components/Footer'
 
 export default function Home() {
   const [isAuthenticated, setIsAuthenticated] = useState(false)
@@ -197,8 +198,8 @@ export default function Home() {
           </div>
         </Section> */}
       </main>
-
-      <footer className="py-8 bg-gray-50">
+      <Footer />
+      {/* <footer className="py-8 bg-gray-50">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div>
@@ -226,7 +227,7 @@ export default function Home() {
             <p>&copy; {new Date().getFullYear()} Compass AI. Todos los derechos reservados.</p>
           </div>
         </div>
-      </footer>
+      </footer> */}
     </div>
   )
 }

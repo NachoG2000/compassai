@@ -62,7 +62,11 @@ export default function RootLayout({
         <link rel="shortcut icon" href="/icon.png" />
         <link rel="apple-touch-icon" href="/icon.png" />
       </head>
-      <body className={inter.className}>{children}</body>
+      <body className={inter.className}>
+        <main className="flex-1">
+          {children}
+        </main>
+      </body>
     </html>
   )
 }
