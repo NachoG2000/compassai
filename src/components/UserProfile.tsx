@@ -23,7 +23,7 @@ export function UserProfile({ profile, isPaid, resultId }: UserProfileProps) {
                 {!isPaid && (
                     <CardFooter>
                         <PaymentButton
-                            amount={199}
+                            amount={2999}
                             resultId={resultId}
                             className="w-full"
                         >

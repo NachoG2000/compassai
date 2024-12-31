@@ -5,12 +5,14 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Progress } from "@/components/ui/progress"
 import { Label } from "@/components/ui/label"
+import { Checkbox } from "@/components/ui/checkbox"
 import { User, Lightbulb, Brain, CheckCircle, Loader2, UserIcon, BrainIcon, HammerIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { useState, useRef } from "react"
 import { useRouter } from "next/navigation";
 import { processResults } from "@/app/actions/process-results";
 import { createClient } from "@/utils/supabase/client"
+import Link from 'next/link'
 
 // Mock data for the questionnaire phases
 const phases = [
@@ -268,6 +270,8 @@ type Filters = {
 }
 
 export default function QuestionarioPage() {
+  const [acceptedTerms, setAcceptedTerms] = useState(false)
+  const [showQuestionnaire, setShowQuestionnaire] = useState(false)
   const [currentPhase, setCurrentPhase] = useState("personalidad")
   const [answers, setAnswers] = useState<Answers>({})
   const topRef = useRef<HTMLDivElement>(null)
@@ -353,6 +357,55 @@ export default function QuestionarioPage() {
       default:
         return null // No icono para la fase de resumen
     }
+  }
+
+  if (!showQuestionnaire) {
+    return (
+      <div className="container max-w-3xl py-6 px-4 md:px-6">
+        <Card>
+          <CardHeader>
+            <CardTitle>Antes de comenzar</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-6">
+            <p className="text-muted-foreground">
+              Al utilizar Compass AI, aceptas los siguientes términos y condiciones, 
+              diseñados para garantizar una experiencia segura, clara y transparente:
+            </p>
+
+            <div className="flex items-start space-x-2">
+              <Checkbox 
+                id="terms" 
+                checked={acceptedTerms}
+                onCheckedChange={(checked: boolean | "indeterminate") => setAcceptedTerms(checked as boolean)}
+              />
+              <div className="grid gap-1.5 leading-none">
+                <label
+                  htmlFor="terms"
+                  className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+                >
+                  Acepto los{" "}
+                  <Link 
+                    href="/terminos" 
+                    className="text-primary underline hover:text-primary/80"
+                    target="_blank"
+                  >
+                    términos y condiciones
+                  </Link>
+                </label>
+              </div>
+            </div>
+
+            <Button 
+              className="w-full"
+              disabled={!acceptedTerms}
+              onClick={() => setShowQuestionnaire(true)}
+            >
+              Comenzar Cuestionario
+            </Button>
+          </CardContent>
+        </Card>
+      </div>
+    )
   }
 
   return (

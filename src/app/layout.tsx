@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     images: ['/icon.png'],
   },
   icons: {
-    icon: '/icon.png',
+    icon: '/imagewobg.ico',
     shortcut: '/icon.png',
     apple: '/icon.png',
   },

@@ -1,6 +1,6 @@
 'use client'
 
-import { Compass, UserCheck, Shield, Zap, Lightbulb } from 'lucide-react'
+import { Compass, UserCheck, Shield, Zap, Lightbulb, ArrowRight, Check, X, Search, Target, CheckCircle, AlertTriangle } from 'lucide-react'
 import Link from 'next/link'
 import { TypingAnimation } from "@/components/TypingAnimation"
 import { Section } from "@/components/Section"
@@ -63,16 +63,16 @@ export default function Home() {
             <h1 className="text-5xl md:text-7xl font-bold tracking-tight">
               <TypingAnimation
                 words={[
-                  { text: "Test Vocacional Gratuito", className: "text-violet-600" },
-                  { text: "Descubre tu Carrera", className: "text-rose-600" },
-                  { text: "Orientación Profesional", className: "text-amber-600" }
+                  { text: "Descubre tu carrera", className: "text-violet-600" },
+                  { text: "Explora tu futuro", className: "text-rose-600" },
+                  { text: "Proyecta tu camino", className: "text-amber-600" }
                 ]}
                 className="text-primary"
               />
               <span className="block mt-2">con Inteligencia Artificial</span>
             </h1>
             <p className="text-xl text-muted-foreground">
-              Test vocacional profesional que utiliza IA para ayudarte a encontrar tu carrera ideal
+              Te ayudamos a elegir la carrera que mejor se adapta a vos. Transforma tus intereses en opciones concretas.
             </p>
             <div className="relative justify-center flex items-center gap-4">
               <Link href="/home">
@@ -90,7 +90,7 @@ export default function Home() {
             <div className="max-w-3xl mx-auto text-center">
               <h2 className="text-4xl font-bold tracking-tight mb-4">¿Por qué elegir Compass AI?</h2>
               <p className="text-xl text-muted-foreground">
-                Descubre cómo nuestra tecnología innovadora transforma la orientación vocacional
+                Descubre cómo nuestra tecnología innovadora revoluciona la planificación de tu futuro académico y profesional.
               </p>
             </div>
             <BentoGrid className="max-w-5xl mx-auto grid-cols-1 md:grid-cols-3">
@@ -117,19 +117,254 @@ export default function Home() {
                 cta="Explorar más"
               />
               <BentoCard
-                name="Acceso Democrático"
+                name="Flexibilidad"
                 className="col-span-1"
                 background={
                   <div className="absolute inset-0 bg-gradient-to-br from-emerald-100 to-emerald-200" />
                 }
                 Icon={Zap}
-                description="Herramientas profesionales de orientación vocacional accesibles para todos."
+                description="Elige la versión gratuita o premium, según lo que mejor se ajuste a tus necesidades."
                 href="/cuestionario"
                 cta="Descubrir más"
               />
             </BentoGrid>
           </div>
         </Section>
+
+        {/* How it Works Section */}
+        <Section>
+          <div className="space-y-12">
+            <div className="max-w-3xl mx-auto text-center">
+              <h2 className="text-4xl font-bold tracking-tight mb-4">¿Qué es Compass AI y cómo funciona?</h2>
+              <p className="text-xl text-muted-foreground">
+                Tu aliado para tomar decisiones vocacionales informadas y personalizadas.
+              </p>
+            </div>
+            
+            <div className="max-w-4xl mx-auto">
+              <h3 className="text-2xl font-semibold mb-6">Cómo funciona:</h3>
+              <BentoGrid className="grid-cols-1 md:grid-cols-3">
+                <BentoCard
+                  name="Exploración personalizada"
+                  className="col-span-1"
+                  background={
+                    <div className="absolute inset-0 bg-gradient-to-br from-indigo-100 to-indigo-200" />
+                  }
+                  Icon={Search}
+                  description="Usamos IA avanzada para analizar tus intereses, habilidades y personalidad."
+                  href="/cuestionario"
+                  cta="Comenzar"
+                />
+                <BentoCard
+                  name="Recomendaciones precisas"
+                  className="col-span-1"
+                  background={
+                    <div className="absolute inset-0 bg-gradient-to-br from-rose-100 to-rose-200" />
+                  }
+                  Icon={Target}
+                  description="Conectamos tus resultados con una base de datos de más de 500 carreras a distancia en Argentina."
+                  href="/cuestionario"
+                  cta="Explorar"
+                />
+                <BentoCard
+                  name="Decisiones informadas"
+                  className="col-span-1"
+                  background={
+                    <div className="absolute inset-0 bg-gradient-to-br from-amber-100 to-amber-200" />
+                  }
+                  Icon={CheckCircle}
+                  description="Te ayudamos a evaluar opciones de estudio según tu estilo de vida y metas."
+                  href="/cuestionario"
+                  cta="Descubrir"
+                />
+              </BentoGrid>
+
+              <div className="mt-12 flex justify-center">
+                {/* Desktop version */}
+                <div className="hidden md:flex items-center gap-4 text-sm text-muted-foreground bg-muted/50 px-6 py-3 rounded-lg">
+                  <span>Perfil</span>
+                  <ArrowRight className="h-4 w-4" />
+                  <span>Test vocacional</span>
+                  <ArrowRight className="h-4 w-4" />
+                  <span>Análisis IA</span>
+                  <ArrowRight className="h-4 w-4" />
+                  <span>Recomendaciones</span>
+                  <ArrowRight className="h-4 w-4" />
+                  <span>Evaluación</span>
+                </div>
+
+                {/* Mobile version */}
+                <div className="md:hidden flex flex-col items-center gap-2 text-sm text-muted-foreground">
+                  <div className="bg-muted/50 px-4 py-2 rounded-lg w-48 text-center">
+                    Perfil
+                  </div>
+                  <div className="h-6 flex items-center justify-center">
+                    <ArrowRight className="h-4 w-4 rotate-90" />
+                  </div>
+                  <div className="bg-muted/50 px-4 py-2 rounded-lg w-48 text-center">
+                    Test vocacional
+                  </div>
+                  <div className="h-6 flex items-center justify-center">
+                    <ArrowRight className="h-4 w-4 rotate-90" />
+                  </div>
+                  <div className="bg-muted/50 px-4 py-2 rounded-lg w-48 text-center">
+                    Análisis IA
+                  </div>
+                  <div className="h-6 flex items-center justify-center">
+                    <ArrowRight className="h-4 w-4 rotate-90" />
+                  </div>
+                  <div className="bg-muted/50 px-4 py-2 rounded-lg w-48 text-center">
+                    Recomendaciones
+                  </div>
+                  <div className="h-6 flex items-center justify-center">
+                    <ArrowRight className="h-4 w-4 rotate-90" />
+                  </div>
+                  <div className="bg-muted/50 px-4 py-2 rounded-lg w-48 text-center">
+                    Evaluación
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-8 flex justify-center">
+                <Link href="/home">
+                  <ShimmerButton className="px-8">
+                    Probar GRATIS y descubrir mi carrera
+                  </ShimmerButton>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </Section>
+
+        {/* What We Do Section */}
+        {/* <Section>
+          <div className="max-w-6xl mx-auto">
+            <h2 className="text-4xl font-bold text-center mb-16">
+              ¿Qué hacemos y qué no hacemos?
+            </h2>
+            
+            <div className="grid lg:grid-cols-2 gap-8">
+              {/* Lo que hacemos */}
+              {/* <div className="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-50 to-white p-8 transition-all duration-300 hover:shadow-lg border border-emerald-100">
+                <div className="absolute -right-20 -top-20 h-40 w-40 rounded-full bg-emerald-100 transition-all duration-500 group-hover:scale-150" />
+                
+                <div className="relative">
+                  <div className="mb-8 inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-500 text-white">
+                    <Check className="h-8 w-8" />
+                  </div>
+                  
+                  <h3 className="mb-6 text-2xl font-semibold text-emerald-900">Lo que hacemos</h3>
+                  
+                  <ul className="space-y-4">
+                    <li className="flex items-start gap-4 transition-transform duration-300 hover:translate-x-2">
+                      <div className="mt-1 rounded-full bg-emerald-100 p-1">
+                        <Check className="h-4 w-4 text-emerald-600" />
+                      </div>
+                      <span className="text-emerald-900">Ayudamos a descubrir carreras alineadas con vos usando tests y análisis basados en datos.</span>
+                    </li>
+                    <li className="flex items-start gap-4 transition-transform duration-300 hover:translate-x-2">
+                      <div className="mt-1 rounded-full bg-emerald-100 p-1">
+                        <Check className="h-4 w-4 text-emerald-600" />
+                      </div>
+                      <span className="text-emerald-900">Facilitamos decisiones académicas con recomendaciones claras y prácticas.</span>
+                    </li>
+                  </ul>
+                </div>
+              </div> */}
+
+              {/* Lo que no hacemos */}
+              {/* <div className="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-rose-50 to-white p-8 transition-all duration-300 hover:shadow-lg border border-rose-100">
+                <div className="absolute -right-20 -top-20 h-40 w-40 rounded-full bg-rose-100 transition-all duration-500 group-hover:scale-150" />
+                
+                <div className="relative">
+                  <div className="mb-8 inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-rose-500 text-white">
+                    <X className="h-8 w-8" />
+                  </div>
+                  
+                  <h3 className="mb-6 text-2xl font-semibold text-rose-900">Lo que no hacemos</h3>
+                  
+                  <ul className="space-y-4">
+                    <li className="flex items-start gap-4 transition-transform duration-300 hover:translate-x-2">
+                      <div className="mt-1 rounded-full bg-rose-100 p-1">
+                        <X className="h-4 w-4 text-rose-600" />
+                      </div>
+                      <span className="text-rose-900">No hacemos diagnósticos psicológicos.</span>
+                    </li>
+                    <li className="flex items-start gap-4 transition-transform duration-300 hover:translate-x-2">
+                      <div className="mt-1 rounded-full bg-rose-100 p-1">
+                        <X className="h-4 w-4 text-rose-600" />
+                      </div>
+                      <span className="text-rose-900">No reemplazamos el asesoramiento profesional.</span>
+                    </li>
+                  </ul>
+                </div>
+              </div> */}
+            {/* </div> */}
+
+            {/* Important Note */}
+            {/* <div className="mt-12 group relative overflow-hidden rounded-2xl bg-gradient-to-br from-blue-50 to-white p-8 transition-all duration-300 hover:shadow-lg border border-blue-100">
+              <div className="absolute -right-20 -top-20 h-40 w-40 rounded-full bg-blue-100 transition-all duration-500 group-hover:scale-150" />
+              
+              <div className="relative flex gap-4">
+                <div className="flex-shrink-0">
+                  <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500 text-white">
+                    <AlertTriangle className="h-6 w-6" />
+                  </div>
+                </div>
+                
+                <div>
+                  <h3 className="mb-2 text-xl font-semibold text-blue-900">Importante</h3>
+                  <p className="text-blue-800 leading-relaxed">
+                    Este servicio está diseñado para ayudarte en tu autoconocimiento y en la exploración de opciones académicas. 
+                    No garantiza éxito en tus decisiones vocacionales ni sustituye la consulta con un profesional especializado. 
+                    Recomendamos complementar esta herramienta con el apoyo de orientadores o psicólogos especializados para un análisis más profundo.
+                  </p>
+                </div>
+              </div>
+            </div> */}
+          {/* </div>
+        </Section> */}
+
+        {/* Future Features Section */}
+        {/* <Section>
+          <div className="max-w-4xl mx-auto space-y-8">
+            <div className="text-center space-y-4">
+              <h2 className="text-4xl font-bold tracking-tight">Un servicio que evoluciona contigo</h2>
+              <p className="text-xl text-muted-foreground">
+                Nuestro compromiso es ofrecerte recomendaciones personalizadas y útiles, pero sabemos que el camino 
+                para elegir tus próximos pasos puede ser mucho más amplio. Por eso, estamos trabajando en nuevas 
+                funcionalidades que estarán disponibles en próximas versiones:
+              </p>
+            </div>
+
+            <div className="grid gap-6 md:grid-cols-2">
+              <div className="space-y-3">
+                <h3 className="font-semibold">Compatibilidad con universidades internacionales y presenciales</h3>
+                <p className="text-muted-foreground">Ampliamos nuestra base de datos para incluir opciones académicas de calidad en todo el mundo, tanto en modalidades tradicionales como a distancia.</p>
+              </div>
+              <div className="space-y-3">
+                <h3 className="font-semibold">Evaluaciones para elegir entre modalidades</h3>
+                <p className="text-muted-foreground">Incorporaremos herramientas que te ayuden a decidir qué formato educativo se adapta mejor a tus necesidades y estilo de aprendizaje.</p>
+              </div>
+              <div className="space-y-3">
+                <h3 className="font-semibold">Proyecciones del mercado laboral</h3>
+                <p className="text-muted-foreground">Añadiremos datos sobre tendencias de empleo, sectores en expansión y demandas laborales futuras para ayudarte a tomar decisiones alineadas con la realidad del mercado.</p>
+              </div>
+              <div className="space-y-3">
+                <h3 className="font-semibold">Opciones personalizadas de desarrollo profesional</h3>
+                <p className="text-muted-foreground">Incorporaremos rutas educativas y laborales recomendadas según tus intereses y habilidades, como certificaciones cortas, bootcamps y talleres especializados.</p>
+              </div>
+              <div className="space-y-3">
+                <h3 className="font-semibold">Seguimiento y análisis continuo</h3>
+                <p className="text-muted-foreground">Estamos diseñando un módulo para que evalúes tu progreso y ajustes tus elecciones en función de tus logros y cambios de intereses.</p>
+              </div>
+              <div className="space-y-3">
+                <h3 className="font-semibold">Simulación de escenarios</h3>
+                <p className="text-muted-foreground">Explora cómo distintas decisiones académicas y profesionales pueden impactar tu futuro, con simulaciones respaldadas por datos reales.</p>
+              </div>
+            </div>
+          </div>
+        </Section> */}
 
         {/* About Us Section */}
         <Section>
@@ -151,7 +386,7 @@ export default function Home() {
                 name="Nuestra misión"
                 className="col-span-1"
                 background={
-                  <div className="absolute inset-0 bg-gradient-to-br from-rose-100 to-rose-200" />
+                  <div className="absolute inset-0 bg-gradient-to-br from-violet-100 to-violet-200" />
                 }
                 Icon={Compass}
                 description="Facilitar a las personas el descubrimiento de carreras alineadas con su proyecto de vida."
@@ -162,7 +397,7 @@ export default function Home() {
                 name="Nuestra visión"
                 className="col-span-1"
                 background={
-                  <div className="absolute inset-0 bg-gradient-to-br from-amber-100 to-amber-200" />
+                  <div className="absolute inset-0 bg-gradient-to-br from-emerald-100 to-emerald-200" />
                 }
                 Icon={Lightbulb}
                 description="Ser la herramienta que conecta a cada persona con su mejor futuro."
@@ -205,7 +440,7 @@ export default function Home() {
             <div>
               <h3 className="font-semibold mb-4">Compass AI</h3>
               <p className="text-sm text-muted-foreground">
-                Test vocacional profesional con inteligencia artificial para ayudarte a encontrar tu vocación.
+                Herramientas de autoconocimiento con inteligencia artificial para ayudarte a definir tu futuro.
               </p>
             </div>
             <div>
