@@ -43,8 +43,6 @@ export function Footer() {
 
         {/* Copyright */}
         <div className="mt-8 pt-4 text-center text-sm text-muted-foreground">
-          <p>Compass AI</p>
-          <p className="mt-1">Herramientas de autoconocimiento con inteligencia artificial para ayudarte a definir tu futuro.</p>
           <p className="mt-4">© {new Date().getFullYear()} Compass AI. Todos los derechos reservados.</p>
         </div>
       </div>
