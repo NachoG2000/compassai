@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button"
 import { useEffect, useState } from 'react'
 import { createClient } from '@/utils/supabase/client'
 import { Footer } from '@/components/Footer'
+import { PricingCards } from "@/components/blocks/pricing-cards"
 
 export default function Home() {
   const [isAuthenticated, setIsAuthenticated] = useState(false)
@@ -25,6 +26,43 @@ export default function Home() {
 
     checkAuth()
   }, [])
+
+  const pricingTiers = [
+    {
+      name: "Prueba Gratuita",
+      price: 0,
+      description: "Descubre las bases de tu perfil vocacional",
+      features: [
+        { name: "Test vocacional básico", included: true },
+        { name: "Resultados preliminares", included: true },
+        { name: "Categorías principales", included: true },
+      ],
+      cta: {
+        text: "Comenzar Gratis",
+        href: "/home"
+      }
+    },
+    {
+      name: "Resultados Completos",
+      originalPrice: 11999,
+      price: 2999,
+      discount: "75% off",
+      description: "Oferta por tiempo limitado",
+      highlight: true,
+      features: [
+        { name: "Análisis detallado de todas las categorías profesionales", included: true },
+        { name: "Información completa de cada carrera recomendada", included: true },
+        { name: "Perspectivas laborales específicas para cada área", included: true },
+        { name: "Perfiles de graduado detallados por categoría", included: true },
+        { name: "Listado completo de carreras y universidades", included: true },
+        { name: "Detalles sobre modalidades, duración y requisitos", included: true },
+      ],
+      cta: {
+        text: "Desbloquear Resultados Completos",
+        href: "/home"
+      }
+    }
+  ];
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -365,6 +403,19 @@ export default function Home() {
             </div>
           </div>
         </Section> */}
+
+        {/* Pricing Section */}
+        <Section>
+          <div className="max-w-5xl mx-auto space-y-12">
+            <div className="text-center space-y-4">
+              <h2 className="text-4xl font-bold tracking-tight">Planes Disponibles</h2>
+              <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+                Elige el plan que mejor se adapte a tus necesidades y comienza tu viaje de descubrimiento profesional.
+              </p>
+            </div>
+            <PricingCards tiers={pricingTiers} />
+          </div>
+        </Section>
 
         {/* About Us Section */}
         <Section>

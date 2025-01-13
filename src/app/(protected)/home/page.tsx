@@ -16,8 +16,8 @@ import { redirect } from 'next/navigation'
 import { PaymentButton } from "@/components/payment/PaymentButton"
 
 export const metadata: Metadata = {
-  title: "Dashboard | VocaPath",
-  description: "Dashboard de VocaPath",
+  title: "Dashboard | Compass AI",
+  description: "Dashboard de Compass AI",
 }
 
 interface Category {

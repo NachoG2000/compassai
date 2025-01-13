@@ -7,7 +7,7 @@ import { UserProfile } from "@/components/UserProfile"
 import { parseUserProfile } from "@/utils/profile-parser"
 
 export const metadata: Metadata = {
-  title: "Resultados por Categoría | VocaPath",
+  title: "Resultados por Categoría | Compass AI",
   description: "Resultados de tu test vocacional agrupados por categoría",
 }
 
