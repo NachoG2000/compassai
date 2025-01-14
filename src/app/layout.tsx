@@ -1,5 +1,6 @@
 import { Metadata } from 'next'
 import { Inter } from 'next/font/google'
+import { Analytics } from "@vercel/analytics/react"
 import './globals.css'
 
 const inter = Inter({ subsets: ['latin'] })
@@ -66,6 +67,7 @@ export default function RootLayout({
         <main className="flex-1">
           {children}
         </main>
+        {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>
   )
