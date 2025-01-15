@@ -57,7 +57,7 @@ export function UnlockCard({ resultId }: UnlockCardProps) {
         </div>
         
         <PaymentButton
-          amount={199}
+          amount={2999}
           resultId={resultId}
           className="w-full"
         >
