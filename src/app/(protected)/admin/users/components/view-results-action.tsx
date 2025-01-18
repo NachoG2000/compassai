@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
-import { Eye, Search } from "lucide-react"
+import { Check, Eye, Search, X } from "lucide-react"
 import {
   Dialog,
   DialogContent,
@@ -18,7 +18,7 @@ interface ViewResultsActionProps {
 }
 
 export function ViewResultsAction({ userId }: ViewResultsActionProps) {
-  const [results, setResults] = useState<{ id: string }[]>([])
+  const [results, setResults] = useState<{ id: string; preference_id: string | null }[]>([])
   const [isLoading, setIsLoading] = useState(false)
   const router = useRouter()
   
@@ -28,7 +28,7 @@ export function ViewResultsAction({ userId }: ViewResultsActionProps) {
     
     const { data, error } = await supabase
       .from('results')
-      .select('id')
+      .select('id, preference_id')
       .eq('user_id', userId)
       .order('created_at', { ascending: false })
     
@@ -68,6 +68,11 @@ export function ViewResultsAction({ userId }: ViewResultsActionProps) {
                   className="flex items-center justify-between rounded-lg border p-2"
                 >
                   <span className="text-sm font-medium">{result.id}</span>
+                  {result.preference_id === null ? (
+                    <X className="h-4 w-4 text-destructive" />
+                  ) : (
+                    <Check className="h-4 w-4 text-success" />
+                  )}
                   <Button
                     variant="ghost"
                     size="sm"
